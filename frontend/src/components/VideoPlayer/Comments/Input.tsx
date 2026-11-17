@@ -1,25 +1,21 @@
 'use client'
 
-import { cn } from "@/lib/utils"
-import { postComment } from "@/services/comment"
-import useProfile from "@/store/profile/profile"
-import { TGetVideo } from "@/types"
 import { useState } from "react"
 
-type Props = {
-    objVideo: TGetVideo
-}
+import { cn } from "@/lib/utils"
+import { postComment } from "@/services/comment"
+import { useAuthStore } from "@/store/AuthStore"
 
-export default function Input(props: Props) {
+export default function Input({ videoId, refetch }: { videoId: string, refetch: () => Promise<void> }) {
     const [value, setValue] = useState<string>('')
 
-    const { profileId } = useProfile()
+    const { userId } = useAuthStore()
 
     const clickPublished = async () => {
-        const comment = await postComment(props.objVideo.videoId, profileId, value)
+        await postComment(videoId, userId ?? '', value)
         setValue('')
 
-        console.log(comment)
+        refetch()
     }
 
     const clickCancel = () => {

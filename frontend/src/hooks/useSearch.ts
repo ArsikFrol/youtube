@@ -9,29 +9,39 @@ type Return = {
     error: Error | null
 }
 
-export function useSearch(value: string): Return {
+export function useSearch(value: string, enabled = true): Return {
     const [listSearch, setSearch] = useState<Search[] | null>(null)
     const [loading, setLoading] = useState<boolean>(true)
     const [error, setError] = useState<Error | null>(null)
 
     useEffect(() => {
-        async function getSearch() {
+        if (!enabled) {
+            setLoading(false)
+            return
+        }
 
+        let cancelled = false
+
+        async function getSearch() {
             setLoading(true)
             setError(null)
 
             try {
                 const search = await Api.search.getSearch(value)
-                setSearch(search)
+                if (!cancelled) setSearch(search)
             } catch (error) {
-                setError(error as Error)
+                if (!cancelled) setError(error as Error)
             } finally {
-                setLoading(false)
+                if (!cancelled) setLoading(false)
             }
         }
 
         getSearch()
-    }, [value])
+
+        return () => {
+            cancelled = true
+        }
+    }, [value, enabled])
 
     return { error, listSearch, loading }
 }

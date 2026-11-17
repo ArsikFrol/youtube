@@ -29,6 +29,8 @@ export type ProfileMinAggregateOutputType = {
   avatar: string | null
   profileName: string | null
   userName: string | null
+  email: string | null
+  password: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +40,8 @@ export type ProfileMaxAggregateOutputType = {
   avatar: string | null
   profileName: string | null
   userName: string | null
+  email: string | null
+  password: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +51,8 @@ export type ProfileCountAggregateOutputType = {
   avatar: number
   profileName: number
   userName: number
+  email: number
+  password: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +64,8 @@ export type ProfileMinAggregateInputType = {
   avatar?: true
   profileName?: true
   userName?: true
+  email?: true
+  password?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +75,8 @@ export type ProfileMaxAggregateInputType = {
   avatar?: true
   profileName?: true
   userName?: true
+  email?: true
+  password?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +86,8 @@ export type ProfileCountAggregateInputType = {
   avatar?: true
   profileName?: true
   userName?: true
+  email?: true
+  password?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +170,8 @@ export type ProfileGroupByOutputType = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt: Date
   updatedAt: Date
   _count: ProfileCountAggregateOutputType | null
@@ -188,6 +202,8 @@ export type ProfileWhereInput = {
   avatar?: Prisma.StringFilter<"Profile"> | string
   profileName?: Prisma.StringFilter<"Profile"> | string
   userName?: Prisma.StringFilter<"Profile"> | string
+  email?: Prisma.StringFilter<"Profile"> | string
+  password?: Prisma.StringFilter<"Profile"> | string
   createdAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   reactions?: Prisma.ReactionListRelationFilter
@@ -201,6 +217,8 @@ export type ProfileOrderByWithRelationInput = {
   avatar?: Prisma.SortOrder
   profileName?: Prisma.SortOrder
   userName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   reactions?: Prisma.ReactionOrderByRelationAggregateInput
@@ -212,24 +230,28 @@ export type ProfileOrderByWithRelationInput = {
 export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   profileId?: string
   userName?: string
+  email?: string
   AND?: Prisma.ProfileWhereInput | Prisma.ProfileWhereInput[]
   OR?: Prisma.ProfileWhereInput[]
   NOT?: Prisma.ProfileWhereInput | Prisma.ProfileWhereInput[]
   avatar?: Prisma.StringFilter<"Profile"> | string
   profileName?: Prisma.StringFilter<"Profile"> | string
+  password?: Prisma.StringFilter<"Profile"> | string
   createdAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   reactions?: Prisma.ReactionListRelationFilter
   comments?: Prisma.CommentListRelationFilter
   channel?: Prisma.XOR<Prisma.ChannelNullableScalarRelationFilter, Prisma.ChannelWhereInput> | null
   subscriptions?: Prisma.SubscriptionListRelationFilter
-}, "profileId" | "userName">
+}, "profileId" | "userName" | "email">
 
 export type ProfileOrderByWithAggregationInput = {
   profileId?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
   profileName?: Prisma.SortOrder
   userName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProfileCountOrderByAggregateInput
@@ -245,6 +267,8 @@ export type ProfileScalarWhereWithAggregatesInput = {
   avatar?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   profileName?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   userName?: Prisma.StringWithAggregatesFilter<"Profile"> | string
+  email?: Prisma.StringWithAggregatesFilter<"Profile"> | string
+  password?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Profile"> | Date | string
 }
@@ -254,6 +278,8 @@ export type ProfileCreateInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionCreateNestedManyWithoutProfileInput
@@ -267,6 +293,8 @@ export type ProfileUncheckedCreateInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutProfileInput
@@ -280,6 +308,8 @@ export type ProfileUpdateInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUpdateManyWithoutProfileNestedInput
@@ -293,6 +323,8 @@ export type ProfileUncheckedUpdateInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutProfileNestedInput
@@ -306,6 +338,8 @@ export type ProfileCreateManyInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -315,6 +349,8 @@ export type ProfileUpdateManyMutationInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -324,6 +360,8 @@ export type ProfileUncheckedUpdateManyInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -338,6 +376,8 @@ export type ProfileCountOrderByAggregateInput = {
   avatar?: Prisma.SortOrder
   profileName?: Prisma.SortOrder
   userName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -347,6 +387,8 @@ export type ProfileMaxOrderByAggregateInput = {
   avatar?: Prisma.SortOrder
   profileName?: Prisma.SortOrder
   userName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -356,6 +398,8 @@ export type ProfileMinOrderByAggregateInput = {
   avatar?: Prisma.SortOrder
   profileName?: Prisma.SortOrder
   userName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -421,6 +465,8 @@ export type ProfileCreateWithoutChannelInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionCreateNestedManyWithoutProfileInput
@@ -433,6 +479,8 @@ export type ProfileUncheckedCreateWithoutChannelInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutProfileInput
@@ -461,6 +509,8 @@ export type ProfileUpdateWithoutChannelInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUpdateManyWithoutProfileNestedInput
@@ -473,6 +523,8 @@ export type ProfileUncheckedUpdateWithoutChannelInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutProfileNestedInput
@@ -485,6 +537,8 @@ export type ProfileCreateWithoutCommentsInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionCreateNestedManyWithoutProfileInput
@@ -497,6 +551,8 @@ export type ProfileUncheckedCreateWithoutCommentsInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutProfileInput
@@ -525,6 +581,8 @@ export type ProfileUpdateWithoutCommentsInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUpdateManyWithoutProfileNestedInput
@@ -537,6 +595,8 @@ export type ProfileUncheckedUpdateWithoutCommentsInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutProfileNestedInput
@@ -549,6 +609,8 @@ export type ProfileCreateWithoutReactionsInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   comments?: Prisma.CommentCreateNestedManyWithoutWriterInput
@@ -561,6 +623,8 @@ export type ProfileUncheckedCreateWithoutReactionsInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutWriterInput
@@ -589,6 +653,8 @@ export type ProfileUpdateWithoutReactionsInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.CommentUpdateManyWithoutWriterNestedInput
@@ -601,6 +667,8 @@ export type ProfileUncheckedUpdateWithoutReactionsInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutWriterNestedInput
@@ -613,6 +681,8 @@ export type ProfileCreateWithoutSubscriptionsInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionCreateNestedManyWithoutProfileInput
@@ -625,6 +695,8 @@ export type ProfileUncheckedCreateWithoutSubscriptionsInput = {
   avatar: string
   profileName: string
   userName: string
+  email: string
+  password: string
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutProfileInput
@@ -653,6 +725,8 @@ export type ProfileUpdateWithoutSubscriptionsInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUpdateManyWithoutProfileNestedInput
@@ -665,6 +739,8 @@ export type ProfileUncheckedUpdateWithoutSubscriptionsInput = {
   avatar?: Prisma.StringFieldUpdateOperationsInput | string
   profileName?: Prisma.StringFieldUpdateOperationsInput | string
   userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutProfileNestedInput
@@ -726,6 +802,8 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   avatar?: boolean
   profileName?: boolean
   userName?: boolean
+  email?: boolean
+  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   reactions?: boolean | Prisma.Profile$reactionsArgs<ExtArgs>
@@ -740,6 +818,8 @@ export type ProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   avatar?: boolean
   profileName?: boolean
   userName?: boolean
+  email?: boolean
+  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["profile"]>
@@ -749,6 +829,8 @@ export type ProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   avatar?: boolean
   profileName?: boolean
   userName?: boolean
+  email?: boolean
+  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["profile"]>
@@ -758,11 +840,13 @@ export type ProfileSelectScalar = {
   avatar?: boolean
   profileName?: boolean
   userName?: boolean
+  email?: boolean
+  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"profileId" | "avatar" | "profileName" | "userName" | "createdAt" | "updatedAt", ExtArgs["result"]["profile"]>
+export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"profileId" | "avatar" | "profileName" | "userName" | "email" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["profile"]>
 export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reactions?: boolean | Prisma.Profile$reactionsArgs<ExtArgs>
   comments?: boolean | Prisma.Profile$commentsArgs<ExtArgs>
@@ -786,6 +870,8 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     avatar: string
     profileName: string
     userName: string
+    email: string
+    password: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["profile"]>
@@ -1219,6 +1305,8 @@ export interface ProfileFieldRefs {
   readonly avatar: Prisma.FieldRef<"Profile", 'String'>
   readonly profileName: Prisma.FieldRef<"Profile", 'String'>
   readonly userName: Prisma.FieldRef<"Profile", 'String'>
+  readonly email: Prisma.FieldRef<"Profile", 'String'>
+  readonly password: Prisma.FieldRef<"Profile", 'String'>
   readonly createdAt: Prisma.FieldRef<"Profile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Profile", 'DateTime'>
 }

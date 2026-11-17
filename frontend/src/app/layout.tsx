@@ -1,7 +1,7 @@
 import { Roboto } from "next/font/google"
 
-import type { Metadata } from "next"
 import "./globals.css"
+import type { Metadata } from "next"
 import { Provider } from "@/components/Provider";
 
 const geistRoboto = Roboto({

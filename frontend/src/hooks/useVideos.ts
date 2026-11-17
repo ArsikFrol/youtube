@@ -1,22 +1,22 @@
 import { useEffect, useState } from 'react'
 
 import { Api } from '@/services/api-client'
-import { TGetVideo } from '@/types/video'
+import { GetVideo } from '@/types/video'
 
 type TReturnList = {
-    listVideos: TGetVideo[] | null
+    listVideos: GetVideo[] | null
     loading: boolean
     error: Error | null
 }
 
 type TReturnOne = {
-    objVideo: TGetVideo | null
+    objVideo: GetVideo | null
     loading: boolean
     error: Error | null
 }
 
-export function useGetVideos(search?: string): TReturnList {
-    const [listVideos, setListVideos] = useState<TGetVideo[] | null>(null)
+export function useGetVideos(search: string): TReturnList {
+    const [listVideos, setListVideos] = useState<GetVideo[] | null>(null)
     const [loading, setLoading] = useState<boolean>(true)
     const [error, setError] = useState<Error | null>(null)
 
@@ -42,8 +42,11 @@ export function useGetVideos(search?: string): TReturnList {
     return { listVideos, loading, error }
 }
 
-export function useGetVideo(videoId: string, profileId: string): TReturnOne {
-    const [objVideo, setObjVideo] = useState<TGetVideo | null>(null)
+export function useGetVideo(
+    videoId: string,
+    profileId: string,
+): TReturnOne {
+    const [objVideo, setObjVideo] = useState<GetVideo | null>(null)
     const [loading, setLoading] = useState<boolean>(true)
     const [error, setError] = useState<Error | null>(null)
 
@@ -59,7 +62,6 @@ export function useGetVideo(videoId: string, profileId: string): TReturnOne {
         }
 
         async function getVideo() {
-
             setLoading(true)
             setError(null)
 
@@ -74,6 +76,7 @@ export function useGetVideo(videoId: string, profileId: string): TReturnOne {
         }
 
         getVideo()
+
     }, [videoId, profileId])
 
     return { objVideo, loading, error }

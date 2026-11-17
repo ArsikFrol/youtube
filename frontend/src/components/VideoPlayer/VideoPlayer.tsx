@@ -3,22 +3,21 @@
 import { usePathname } from "next/navigation"
 
 import { formatTimeAgo, formatViews } from "@/lib/formatDate"
-import useProfile from "@/store/profile/profile"
 import Comments from "./Comments/Comments"
 import { useGetVideo } from "@/hooks/useVideos"
 import Actions from "./Actions/Actions"
 import { Loading } from "./Loading"
+import { useAuthStore } from "@/store/AuthStore"
 
 export default function VideoPlayer() {
     const pathName = usePathname()
     const videoId = pathName.split('/')[2]
 
-    const { profileId } = useProfile()
+    const { userId } = useAuthStore()
 
-    const { error, loading, objVideo } = useGetVideo(videoId, profileId)
+    const { error, loading, objVideo } = useGetVideo(videoId, userId ?? '')
 
-    if (loading) return <Loading />;
-    if (!objVideo) return;
+    if (!userId || loading || !objVideo) return <Loading />
 
     return (
         <div className='flex-1 h-[calc(100vh-65px)] overflow-y-auto'>
@@ -32,7 +31,7 @@ export default function VideoPlayer() {
                 </div>
                 <div className='text-[14px] font-light'>{objVideo.description}</div>
             </div>
-            <Comments objVideo={objVideo} />
+            <Comments videoId={objVideo.videoId} />
         </div>
     )
 }

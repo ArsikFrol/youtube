@@ -1,4 +1,5 @@
 export type Search = {
     name: string,
-    image: string
+    image: string,
+    slug: string
 }

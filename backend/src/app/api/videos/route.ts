@@ -17,9 +17,14 @@ export async function GET(
 
         const search = req.nextUrl.searchParams.get('search') ?? ''
 
-        if (search.trim().length) {
-
+        if (search.trim().length > 0) {
             const listVideos = await prisma.video.findMany({
+                where: {
+                    OR: [
+                        { title: { contains: search, mode: 'insensitive' } },
+                        { description: { contains: search, mode: 'insensitive' } }
+                    ]
+                },
                 orderBy: { createdAt: 'desc' },
                 include: {
                     creator: {
@@ -42,12 +47,6 @@ export async function GET(
         }
 
         const listVideos = await prisma.video.findMany({
-            where: {
-                OR: [
-                    { title: { contains: search, mode: 'insensitive' } },
-                    { description: { contains: search, mode: 'insensitive' } }
-                ]
-            },
             orderBy: { createdAt: 'desc' },
             include: {
                 creator: {

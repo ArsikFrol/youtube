@@ -6,6 +6,9 @@ model Profile {
 
     userName String @unique @map("user_name")
 
+    email    String @unique
+    password String
+
     reactions     Reaction[]
     comments      Comment[]
     channel       Channel?

@@ -4,6 +4,7 @@ import * as subscription from './subscription'
 import * as reaction from './reaction'
 import * as comment from './comment'
 import * as search from './search'
+import * as profile from './profile'
 
 export const Api = {
     video,
@@ -11,5 +12,6 @@ export const Api = {
     subscription,
     reaction,
     comment,
-    search
+    search,
+    profile
 }

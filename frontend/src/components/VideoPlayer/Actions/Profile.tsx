@@ -10,10 +10,10 @@ import Bell from "./Bell"
 import Subscribed from "./Subscribed"
 import { useToggleSubscription } from "@/hooks/useToggleSubscription"
 import { useUpdateNotification } from "@/hooks/useUptadeNotification"
-import { TGetVideo } from "@/types/video"
+import { GetVideo } from "@/types/video"
 
 type Props = {
-    objVideo: TGetVideo
+    objVideo: GetVideo
 }
 
 export default function Profile(props: Props) {

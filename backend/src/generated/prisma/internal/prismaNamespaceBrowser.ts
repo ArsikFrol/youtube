@@ -108,6 +108,8 @@ export const ProfileScalarFieldEnum = {
   avatar: 'avatar',
   profileName: 'profileName',
   userName: 'userName',
+  email: 'email',
+  password: 'password',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -156,6 +158,7 @@ export const VideoScalarFieldEnum = {
   preview: 'preview',
   title: 'title',
   description: 'description',
+  slug: 'slug',
   views: 'views',
   creatorId: 'creatorId',
   createdAt: 'createdAt',

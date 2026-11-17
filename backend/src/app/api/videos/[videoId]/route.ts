@@ -14,6 +14,7 @@ export async function GET(
     { params }: { params: Promise<{ videoId: string }> }
 ) {
     try {
+
         const { videoId } = await params
         const profileId = req.nextUrl.searchParams.get('profileId')
 
@@ -49,20 +50,6 @@ export async function GET(
                                 }
                             }
                         },
-                    },
-                    comments: {
-                        select: {
-                            commentId: true,
-                            text: true,
-                            createdAt: true,
-                            writer: {
-                                select: {
-                                    avatar: true,
-                                    profileName: true,
-                                    profileId: true,
-                                }
-                            }
-                        }
                     },
                 },
             }),

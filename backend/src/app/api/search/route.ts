@@ -7,7 +7,23 @@ export async function GET(
 ) {
     try {
 
-        const search = req.nextUrl.searchParams.get('value')
+        const search = req.nextUrl.searchParams.get('value') ?? ''
+
+        if (search.trim().length === 0) {
+            const data = await prisma.search.findMany({
+                select: {
+                    image: true,
+                    name: true,
+                    rating: true,
+                },
+                take: 10,
+                orderBy: { rating: 'desc' }
+            })
+
+            return NextResponse.json(data, {
+                headers: CORS_HEADERS,
+            })
+        }
 
         const data = await prisma.search.findMany({
             where: { name: { contains: search, mode: 'insensitive' } },
@@ -16,7 +32,8 @@ export async function GET(
                 name: true,
                 rating: true,
             },
-            take: 10
+            take: 10,
+            orderBy: { rating: 'desc' }
         })
 
         return NextResponse.json(data, {

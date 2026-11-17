@@ -1,5 +1,5 @@
 import Logo from "./Logo";
-import Profile from "./Profile";
+import Profile from "./Profile/Profile";
 import Search from "./Search/Search";
 
 export default function Header() {

@@ -1,5 +1,6 @@
 import { prisma } from "../src/lib/prisma"
-import { channels, comments, profiles, reactions, search, videos } from "./constants"
+import { channels, comments, profiles, reactions, search, subscriptions, videos } from "./constants"
+
 
 async function up() {
     console.log('Начинаем заполнение базы данных...')
@@ -51,6 +52,7 @@ async function up() {
         }
 
         return {
+            slug: v.slug,
             preview: v.preview,
             title: v.title,
             description: v.description,
@@ -59,31 +61,66 @@ async function up() {
         }
     })
 
-    await prisma.video.createMany({
+    const createdVideos = await prisma.video.createManyAndReturn({
         data: videosWithCreator,
     })
 
+    const videoIdBySlug = new Map(
+        createdVideos.map((v) => [v.slug, v.videoId]),
+    )
+
+    const subscriptionsData = subscriptions.map((s) => {
+        const profileId = profileIdByUserName.get(s.profileUserName)
+        const channelId = channelIdByUserName.get(s.channelUserName)
+
+        if (!profileId) throw new Error(`Профиль "${s.profileUserName}" не найден`)
+        if (!channelId) throw new Error(`Канал "${s.channelUserName}" не найден`)
+
+        return {
+            profileId,
+            channelId,
+            notification: s.notification,
+        }
+    })
+
+    await prisma.subscription.createMany({ data: subscriptionsData })
+
+    const commentsData = comments.map((c) => {
+        const writerId = profileIdByUserName.get(c.writerUserName)
+        const videoId = videoIdBySlug.get(c.videoSlug)
+
+        if (!writerId) {
+            throw new Error(
+                `Профиль "${c.writerUserName}" не найден. ` +
+                `Комментарий "${c.text}" не может быть создан.`,
+            )
+        }
+        if (!videoId) {
+            throw new Error(
+                `Видео "${c.videoSlug}" не найдено. ` +
+                `Комментарий "${c.text}" не может быть создан.`,
+            )
+        }
+
+        return {
+            text: c.text,
+            writerId,
+            videoId,
+        }
+    })
+
+    await prisma.comment.createMany({ data: commentsData })
+
     await prisma.search.createMany({
-        data: search
+        data: search,
     })
     /* 
-        await prisma.subscription.createMany({
-            data: subscriptions
-        }) */
-    /* 
-        
     
-        await prisma.comment.createMany({
-            data: comments
-        })
     
         await prisma.reaction.createMany({
             data: reactions
         })
-    
-        await prisma.search.createMany({
-            data: search
-        }) */
+    */
 
     console.log('Seeding завершён успешно!')
 }

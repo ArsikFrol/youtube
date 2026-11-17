@@ -1,6 +1,9 @@
-import { CommentModel } from "../../../backend/src/generated/prisma/models";
-import { TGetProfile } from "./profile";
+import { GetProfile } from "./profile";
 
-export type TGetComment = CommentModel & {
-    writer: TGetProfile
+export type GetComment = {
+    text: string;
+    commentId: string;
+    writerId: string;
+    videoId: string;
+    writer: GetProfile
 }

@@ -6,4 +6,7 @@ export enum ApiRoutes {
     SUBSCRIPTION = 'subscriptions',
     COMMENT = 'comments',
     SEARCH = 'search',
+    LOGIN = 'login',
+    PROFILE = 'profiles',
+    REGISTRATION = 'registration',
 }
