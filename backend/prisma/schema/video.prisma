@@ -11,8 +11,9 @@ model Video {
     creatorId String  @map("creator_id")
     creator   Channel @relation(fields: [creatorId], references: [channelId])
 
-    comments  Comment[]
-    reactions Reaction[]
+    comments       Comment[]
+    reactions      Reaction[]
+    playlistVideos PlaylistVideo[]
 
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @updatedAt @map("updated_at")

@@ -9,4 +9,7 @@ export enum ApiRoutes {
     LOGIN = 'login',
     PROFILE = 'profiles',
     REGISTRATION = 'registration',
+
+    LIKEDVIDEOS = 'likedVideos',
+    HISTORYVIDEOS = 'historyVideos'
 }

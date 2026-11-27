@@ -210,6 +210,7 @@ export type ProfileWhereInput = {
   comments?: Prisma.CommentListRelationFilter
   channel?: Prisma.XOR<Prisma.ChannelNullableScalarRelationFilter, Prisma.ChannelWhereInput> | null
   subscriptions?: Prisma.SubscriptionListRelationFilter
+  playlists?: Prisma.PlaylistListRelationFilter
 }
 
 export type ProfileOrderByWithRelationInput = {
@@ -225,6 +226,7 @@ export type ProfileOrderByWithRelationInput = {
   comments?: Prisma.CommentOrderByRelationAggregateInput
   channel?: Prisma.ChannelOrderByWithRelationInput
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
+  playlists?: Prisma.PlaylistOrderByRelationAggregateInput
 }
 
 export type ProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -243,6 +245,7 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   comments?: Prisma.CommentListRelationFilter
   channel?: Prisma.XOR<Prisma.ChannelNullableScalarRelationFilter, Prisma.ChannelWhereInput> | null
   subscriptions?: Prisma.SubscriptionListRelationFilter
+  playlists?: Prisma.PlaylistListRelationFilter
 }, "profileId" | "userName" | "email">
 
 export type ProfileOrderByWithAggregationInput = {
@@ -286,6 +289,7 @@ export type ProfileCreateInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutWriterInput
   channel?: Prisma.ChannelCreateNestedOneWithoutProfileInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutProfileInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateInput = {
@@ -301,6 +305,7 @@ export type ProfileUncheckedCreateInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutWriterInput
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutProfileInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutProfileInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUpdateInput = {
@@ -316,6 +321,7 @@ export type ProfileUpdateInput = {
   comments?: Prisma.CommentUpdateManyWithoutWriterNestedInput
   channel?: Prisma.ChannelUpdateOneWithoutProfileNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateInput = {
@@ -331,6 +337,7 @@ export type ProfileUncheckedUpdateInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutWriterNestedInput
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutProfileNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileCreateManyInput = {
@@ -432,6 +439,20 @@ export type ProfileUpdateOneRequiredWithoutCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutCommentsInput, Prisma.ProfileUpdateWithoutCommentsInput>, Prisma.ProfileUncheckedUpdateWithoutCommentsInput>
 }
 
+export type ProfileCreateNestedOneWithoutPlaylistsInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutPlaylistsInput, Prisma.ProfileUncheckedCreateWithoutPlaylistsInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutPlaylistsInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneRequiredWithoutPlaylistsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutPlaylistsInput, Prisma.ProfileUncheckedCreateWithoutPlaylistsInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutPlaylistsInput
+  upsert?: Prisma.ProfileUpsertWithoutPlaylistsInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutPlaylistsInput, Prisma.ProfileUpdateWithoutPlaylistsInput>, Prisma.ProfileUncheckedUpdateWithoutPlaylistsInput>
+}
+
 export type ProfileCreateNestedOneWithoutReactionsInput = {
   create?: Prisma.XOR<Prisma.ProfileCreateWithoutReactionsInput, Prisma.ProfileUncheckedCreateWithoutReactionsInput>
   connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReactionsInput
@@ -472,6 +493,7 @@ export type ProfileCreateWithoutChannelInput = {
   reactions?: Prisma.ReactionCreateNestedManyWithoutProfileInput
   comments?: Prisma.CommentCreateNestedManyWithoutWriterInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutProfileInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutChannelInput = {
@@ -486,6 +508,7 @@ export type ProfileUncheckedCreateWithoutChannelInput = {
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutProfileInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutWriterInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutProfileInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutChannelInput = {
@@ -516,6 +539,7 @@ export type ProfileUpdateWithoutChannelInput = {
   reactions?: Prisma.ReactionUpdateManyWithoutProfileNestedInput
   comments?: Prisma.CommentUpdateManyWithoutWriterNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutChannelInput = {
@@ -530,6 +554,7 @@ export type ProfileUncheckedUpdateWithoutChannelInput = {
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutProfileNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutWriterNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutCommentsInput = {
@@ -544,6 +569,7 @@ export type ProfileCreateWithoutCommentsInput = {
   reactions?: Prisma.ReactionCreateNestedManyWithoutProfileInput
   channel?: Prisma.ChannelCreateNestedOneWithoutProfileInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutProfileInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutCommentsInput = {
@@ -558,6 +584,7 @@ export type ProfileUncheckedCreateWithoutCommentsInput = {
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutProfileInput
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutProfileInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutProfileInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutCommentsInput = {
@@ -588,6 +615,7 @@ export type ProfileUpdateWithoutCommentsInput = {
   reactions?: Prisma.ReactionUpdateManyWithoutProfileNestedInput
   channel?: Prisma.ChannelUpdateOneWithoutProfileNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutCommentsInput = {
@@ -600,6 +628,83 @@ export type ProfileUncheckedUpdateWithoutCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutProfileNestedInput
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutProfileNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutProfileNestedInput
+}
+
+export type ProfileCreateWithoutPlaylistsInput = {
+  profileId?: string
+  avatar: string
+  profileName: string
+  userName: string
+  email: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reactions?: Prisma.ReactionCreateNestedManyWithoutProfileInput
+  comments?: Prisma.CommentCreateNestedManyWithoutWriterInput
+  channel?: Prisma.ChannelCreateNestedOneWithoutProfileInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutProfileInput
+}
+
+export type ProfileUncheckedCreateWithoutPlaylistsInput = {
+  profileId?: string
+  avatar: string
+  profileName: string
+  userName: string
+  email: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutProfileInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutWriterInput
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutProfileInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutProfileInput
+}
+
+export type ProfileCreateOrConnectWithoutPlaylistsInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutPlaylistsInput, Prisma.ProfileUncheckedCreateWithoutPlaylistsInput>
+}
+
+export type ProfileUpsertWithoutPlaylistsInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutPlaylistsInput, Prisma.ProfileUncheckedUpdateWithoutPlaylistsInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutPlaylistsInput, Prisma.ProfileUncheckedCreateWithoutPlaylistsInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutPlaylistsInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutPlaylistsInput, Prisma.ProfileUncheckedUpdateWithoutPlaylistsInput>
+}
+
+export type ProfileUpdateWithoutPlaylistsInput = {
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  profileName?: Prisma.StringFieldUpdateOperationsInput | string
+  userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reactions?: Prisma.ReactionUpdateManyWithoutProfileNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutWriterNestedInput
+  channel?: Prisma.ChannelUpdateOneWithoutProfileNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutProfileNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutPlaylistsInput = {
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  profileName?: Prisma.StringFieldUpdateOperationsInput | string
+  userName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutProfileNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutWriterNestedInput
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutProfileNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutProfileNestedInput
 }
@@ -616,6 +721,7 @@ export type ProfileCreateWithoutReactionsInput = {
   comments?: Prisma.CommentCreateNestedManyWithoutWriterInput
   channel?: Prisma.ChannelCreateNestedOneWithoutProfileInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutProfileInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutReactionsInput = {
@@ -630,6 +736,7 @@ export type ProfileUncheckedCreateWithoutReactionsInput = {
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutWriterInput
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutProfileInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutProfileInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutReactionsInput = {
@@ -660,6 +767,7 @@ export type ProfileUpdateWithoutReactionsInput = {
   comments?: Prisma.CommentUpdateManyWithoutWriterNestedInput
   channel?: Prisma.ChannelUpdateOneWithoutProfileNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutReactionsInput = {
@@ -674,6 +782,7 @@ export type ProfileUncheckedUpdateWithoutReactionsInput = {
   comments?: Prisma.CommentUncheckedUpdateManyWithoutWriterNestedInput
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutProfileNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutSubscriptionsInput = {
@@ -688,6 +797,7 @@ export type ProfileCreateWithoutSubscriptionsInput = {
   reactions?: Prisma.ReactionCreateNestedManyWithoutProfileInput
   comments?: Prisma.CommentCreateNestedManyWithoutWriterInput
   channel?: Prisma.ChannelCreateNestedOneWithoutProfileInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutSubscriptionsInput = {
@@ -702,6 +812,7 @@ export type ProfileUncheckedCreateWithoutSubscriptionsInput = {
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutProfileInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutWriterInput
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutProfileInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutSubscriptionsInput = {
@@ -732,6 +843,7 @@ export type ProfileUpdateWithoutSubscriptionsInput = {
   reactions?: Prisma.ReactionUpdateManyWithoutProfileNestedInput
   comments?: Prisma.CommentUpdateManyWithoutWriterNestedInput
   channel?: Prisma.ChannelUpdateOneWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutSubscriptionsInput = {
@@ -746,6 +858,7 @@ export type ProfileUncheckedUpdateWithoutSubscriptionsInput = {
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutProfileNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutWriterNestedInput
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutProfileNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutProfileNestedInput
 }
 
 
@@ -757,12 +870,14 @@ export type ProfileCountOutputType = {
   reactions: number
   comments: number
   subscriptions: number
+  playlists: number
 }
 
 export type ProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reactions?: boolean | ProfileCountOutputTypeCountReactionsArgs
   comments?: boolean | ProfileCountOutputTypeCountCommentsArgs
   subscriptions?: boolean | ProfileCountOutputTypeCountSubscriptionsArgs
+  playlists?: boolean | ProfileCountOutputTypeCountPlaylistsArgs
 }
 
 /**
@@ -796,6 +911,13 @@ export type ProfileCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime
   where?: Prisma.SubscriptionWhereInput
 }
 
+/**
+ * ProfileCountOutputType without action
+ */
+export type ProfileCountOutputTypeCountPlaylistsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlaylistWhereInput
+}
+
 
 export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   profileId?: boolean
@@ -810,6 +932,7 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   comments?: boolean | Prisma.Profile$commentsArgs<ExtArgs>
   channel?: boolean | Prisma.Profile$channelArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Profile$subscriptionsArgs<ExtArgs>
+  playlists?: boolean | Prisma.Profile$playlistsArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -852,6 +975,7 @@ export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   comments?: boolean | Prisma.Profile$commentsArgs<ExtArgs>
   channel?: boolean | Prisma.Profile$channelArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Profile$subscriptionsArgs<ExtArgs>
+  playlists?: boolean | Prisma.Profile$playlistsArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -864,6 +988,7 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     comments: Prisma.$CommentPayload<ExtArgs>[]
     channel: Prisma.$ChannelPayload<ExtArgs> | null
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
+    playlists: Prisma.$PlaylistPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     profileId: string
@@ -1272,6 +1397,7 @@ export interface Prisma__ProfileClient<T, Null = never, ExtArgs extends runtime.
   comments<T extends Prisma.Profile$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   channel<T extends Prisma.Profile$channelArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$channelArgs<ExtArgs>>): Prisma.Prisma__ChannelClient<runtime.Types.Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   subscriptions<T extends Prisma.Profile$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  playlists<T extends Prisma.Profile$playlistsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$playlistsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlaylistPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1790,6 +1916,30 @@ export type Profile$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.SubscriptionScalarFieldEnum | Prisma.SubscriptionScalarFieldEnum[]
+}
+
+/**
+ * Profile.playlists
+ */
+export type Profile$playlistsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Playlist
+   */
+  select?: Prisma.PlaylistSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Playlist
+   */
+  omit?: Prisma.PlaylistOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlaylistInclude<ExtArgs> | null
+  where?: Prisma.PlaylistWhereInput
+  orderBy?: Prisma.PlaylistOrderByWithRelationInput | Prisma.PlaylistOrderByWithRelationInput[]
+  cursor?: Prisma.PlaylistWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlaylistScalarFieldEnum | Prisma.PlaylistScalarFieldEnum[]
 }
 
 /**

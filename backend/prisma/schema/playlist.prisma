@@ -1,0 +1,38 @@
+enum PlaylistType {
+    LIKED
+    WATCH_LATER
+    HISTORY
+}
+
+model Playlist {
+    playlistId String @id @default(cuid()) @map("playlist_id")
+
+    title String
+    type  PlaylistType
+
+    profileId String  @map("profile_id")
+    profile   Profile @relation(fields: [profileId], references: [profileId])
+
+    videos PlaylistVideo[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@unique([profileId, type])
+    @@map("playlists")
+}
+
+model PlaylistVideo {
+    addedAt DateTime @default(now()) @map("added_at")
+
+    playlistId String   @map("playlist_id")
+    playlist   Playlist @relation(fields: [playlistId], references: [playlistId], onDelete: Cascade)
+
+    videoId String @map("video_id")
+    video   Video  @relation(fields: [videoId], references: [videoId], onDelete: Cascade)
+
+    @@id([playlistId, videoId])
+    @@index([playlistId])
+    @@index([videoId])
+    @@map("playlist_videos")
+}

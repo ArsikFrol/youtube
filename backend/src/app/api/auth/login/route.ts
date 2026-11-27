@@ -3,7 +3,7 @@ import { CORS_HEADERS } from "../../../../lib/cors";
 import { prisma } from "../../../../lib/prisma";
 
 export async function OPTIONS() {
-    return new NextResponse(null, { status: 204, headers: CORS_HEADERS })
+    return new NextResponse(null, { status: 204 })
 }
 
 export async function POST(req: NextRequest) {
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
         if (!email) {
             return NextResponse.json(
                 { error: 'Email обязателен' },
-                { status: 400, headers: CORS_HEADERS },
+                { status: 400 },
             )
         }
 
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
         if (!profile) {
             return NextResponse.json(
                 { error: 'Профиль с таким email не найден' },
-                { status: 401, headers: CORS_HEADERS },
+                { status: 401 },
             )
         }
 
@@ -39,13 +39,13 @@ export async function POST(req: NextRequest) {
                     image: profile.avatar,
                 },
             },
-            { status: 200, headers: CORS_HEADERS },
+            { status: 200 },
         )
     } catch (error) {
         console.error('Ошибка входа:', error)
         return NextResponse.json(
             { error: 'Внутренняя ошибка сервера' },
-            { status: 500, headers: CORS_HEADERS },
+            { status: 500 },
         )
     }
 }

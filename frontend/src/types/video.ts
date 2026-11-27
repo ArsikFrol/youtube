@@ -1,3 +1,5 @@
+import { Channel } from "./profile";
+
 export type TNotification = 'ALL' | 'PERSONALIZED' | 'NONE'
 
 export type Video = {
@@ -15,13 +17,11 @@ export type Video = {
 export type GetVideo = Video & {
     creator: {
         channelId: string,
+        userName: string,
         channelName: string,
         subscribers: number
     },
-    /* comments: TGetComment[],
 
-    likes: number,
-    disLikes: number, */
     reaction: 'LIKE' | 'DISLIKE' | null,
 
     subscription: {
@@ -29,4 +29,33 @@ export type GetVideo = Video & {
         notification: TNotification,
         subscriptionId: string
     }
-} 
+}
+
+export type LikedVideo = {
+    videoId: string,
+    title: string,
+    description: string,
+
+    preview: string,
+    views: number,
+    isSubscribed: boolean,
+
+    creator: Channel,
+    addedAt: Date,
+    createdAt: Date;
+}
+
+export type HistoryVideo = {
+    videoId: string,
+    title: string,
+    description: string,
+
+    preview: string,
+    views: number,
+
+    creator: Channel,
+    isSubscribed: boolean,
+    addedAt: Date,
+
+    createdAt: Date;
+}

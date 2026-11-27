@@ -28,6 +28,16 @@ export type Channel = Prisma.ChannelModel
  */
 export type Comment = Prisma.CommentModel
 /**
+ * Model Playlist
+ * 
+ */
+export type Playlist = Prisma.PlaylistModel
+/**
+ * Model PlaylistVideo
+ * 
+ */
+export type PlaylistVideo = Prisma.PlaylistVideoModel
+/**
  * Model Profile
  * 
  */

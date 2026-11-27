@@ -3,13 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "../../../lib/prisma";
 import { CORS_HEADERS } from "../../../lib/cors";
 
-export async function OPTIONS() {
-    return new NextResponse(null, {
-        status: 204,
-        headers: CORS_HEADERS,
-    })
-}
-
 export async function GET(
     req: NextRequest
 ) {
@@ -72,7 +65,7 @@ export async function GET(
 
         return NextResponse.json(
             { error: String(error) },
-            { status: 500, headers: CORS_HEADERS }
+            { status: 500 }
         )
     }
 }

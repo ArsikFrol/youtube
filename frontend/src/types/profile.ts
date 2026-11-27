@@ -1,11 +1,4 @@
-export type Channel = {
-    channelId: string;
-    channelName: string;
-    userName: string;
-    subscribers: number;
-    description: string;
-    logo: string;
-}
+import { Channel } from "./channel";
 
 export type Subscription = {
     channelId: string,
@@ -22,5 +15,4 @@ export type GetProfile = {
     profileName: string;
 
     channel: Channel,
-    subscriptions: Subscription[]
 }

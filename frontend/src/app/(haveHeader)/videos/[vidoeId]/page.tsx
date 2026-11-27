@@ -6,7 +6,7 @@ export default function page() {
     return (
         <div className='grid grid-cols-[200px_auto] gap-x-[10px]'>
             <Navigation />
-            <div className='flex gap-x-[20px]'>
+            <div className='grid grid-cols-[auto_610px] gap-x-[20px]'>
                 <VideoPlayer />
                 <SimilarVideos />
             </div>

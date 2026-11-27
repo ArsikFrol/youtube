@@ -10,6 +10,8 @@
  */
 export type * from './models/Channel'
 export type * from './models/Comment'
+export type * from './models/Playlist'
+export type * from './models/PlaylistVideo'
 export type * from './models/Profile'
 export type * from './models/Reaction'
 export type * from './models/Search'

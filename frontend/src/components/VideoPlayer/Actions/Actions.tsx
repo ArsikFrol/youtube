@@ -3,12 +3,12 @@
 import { Bookmark, Ellipsis } from "lucide-react"
 
 import Reaction from "./Reaction"
-import Profile from "./Profile"
+import Profile from "./Profile/Profile"
 import Share from "./Share/Share"
-import { TGetVideo } from "@/types/video"
+import { GetVideo } from "@/types/video"
 
 type Props = {
-    objVideo: TGetVideo
+    objVideo: GetVideo
 }
 
 export default function Actions(props: Props) {

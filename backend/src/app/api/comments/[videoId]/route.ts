@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { CORS_HEADERS } from "../../../../lib/cors";
 import { prisma } from "../../../../lib/prisma";
 
 export async function GET(
@@ -25,15 +24,13 @@ export async function GET(
             orderBy: { createdAt: 'desc' }
         })
 
-        return NextResponse.json(comments, {
-            headers: CORS_HEADERS
-        })
+        return NextResponse.json(comments)
 
     } catch (error) {
         console.error('Ошибка:', error);
         return NextResponse.json(
             { error: 'Внутренняя ошибка сервера' },
-            { status: 500, headers: CORS_HEADERS }
+            { status: 500 }
         );
     }
 

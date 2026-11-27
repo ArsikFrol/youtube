@@ -1,18 +1,8 @@
-
 import { ApiRoutes } from "./constants"
 import { axiosInstance } from "./instance"
-import { TNotification } from "./notification"
 
-type ReturnToggleSub = {
-    isSubscribed: boolean
-    subscribers: number
-
-    subscriptionId: string,
-    notification: TNotification
-}
-
-export const toggleSubscription = async (channelId: string, profileId: string): Promise<ReturnToggleSub> => {
-    const { data } = await axiosInstance.patch(`${ApiRoutes.CHANNEL}/${channelId}/subscription?profileId=${profileId}`)
+export const getSubscriptions = async (videoId: string): Promise<{ data: { count: number } }> => {
+    const { data } = await axiosInstance.get(`${ApiRoutes.VIDEOS}/${videoId}/${ApiRoutes.SUBSCRIPTION}`)
 
     return data
 }

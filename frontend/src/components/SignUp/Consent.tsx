@@ -10,11 +10,11 @@ type Props = {
 
 export function Consent({ control }: Props) {
     return (
-        <div className="flex flex-col gap-y-[10px] mt-[10px]">
+        <div className="flex flex-col gap-y-[10px]">
             <Checkbox<SignUp> control={control} label={<PersonalDataLabel />}
-                name='agreePersonalData' className='mt-[15px]' />
+                name='agreePersonalData' className='' />
             <Checkbox<SignUp> control={control} label={<AdvertisementLabel />}
-                name='agreeAdvertisement' className='mt-[15px]' />
+                name='agreeAdvertisement' className='' />
         </div>
     )
 }

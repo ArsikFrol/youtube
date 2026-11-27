@@ -13,7 +13,8 @@ export function Avatar() {
 
     if (status === 'loading') return <Skeleton circle width={40} height={40} />
     if (!session || !session.user.image)
-        return <UserCircle2 size={30} className="hover:scale-110 transition-transform duration-300 cursor-pointer" />
+        return <UserCircle2 size={30} strokeWidth={1.5}
+            className="hover:scale-110 transition-transform duration-300 cursor-pointer" />
 
     return (
         <img src={session.user.image} alt='' draggable='false'

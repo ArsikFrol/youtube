@@ -1,13 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
+
 import { prisma } from "../../../../lib/prisma"
 import { CORS_HEADERS } from "../../../../lib/cors"
-
-export async function OPTIONS() {
-    return new NextResponse(null, {
-        status: 204,
-        headers: CORS_HEADERS,
-    })
-}
 
 export async function GET(
     req: NextRequest,
@@ -20,12 +14,12 @@ export async function GET(
 
         if (!videoId || videoId.trim() === '') return NextResponse.json(
             { error: 'VideoId not found' },
-            { status: 404, headers: CORS_HEADERS }
+            { status: 404 }
         )
 
         if (!profileId || profileId.trim() === '') return NextResponse.json(
             { error: 'profileId not found' },
-            { status: 404, headers: CORS_HEADERS }
+            { status: 404 }
         )
 
         const [video, likes, disLikes, reaction] = await Promise.all([
@@ -42,6 +36,7 @@ export async function GET(
                             channelId: true,
                             channelName: true,
                             subscribers: true,
+                            userName: true,
                             subscriptions: {
                                 where: { profileId },
                                 select: {
@@ -70,7 +65,7 @@ export async function GET(
         if (!video) {
             return NextResponse.json(
                 { error: "Video not found" },
-                { status: 404, headers: CORS_HEADERS }
+                { status: 404 }
             )
         }
 
@@ -112,7 +107,7 @@ export async function GET(
 
         return NextResponse.json(
             { error: String(error) },
-            { status: 500, headers: CORS_HEADERS, }
+            { status: 500, }
         )
     }
 }

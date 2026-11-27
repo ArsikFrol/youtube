@@ -2,12 +2,9 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "../../../../../lib/prisma"
 import { CORS_HEADERS } from "../../../../../lib/cors"
 
-export async function OPTIONS() {
-    return new NextResponse(null, {
-        status: 204,
-        headers: CORS_HEADERS,
-    })
-}
+type ReactionType = 'LIKE' | 'DISLIKE'
+
+type Action = 'removed' | 'updated' | 'created'
 
 type TPatchVideo = {
     profileId: string
@@ -25,43 +22,36 @@ export async function PATCH(
 
         if (!videoId) return NextResponse.json(
             { error: 'videoId не передано' },
-            { status: 404, headers: CORS_HEADERS }
+            { status: 404 }
         )
 
         if (!profileId) {
             return NextResponse.json(
                 { error: 'profileId обязателен' },
-                { status: 400, headers: CORS_HEADERS }
+                { status: 400 }
             );
         }
 
         if (!reactionType) {
             return NextResponse.json(
                 { error: 'reactionType обязателен' },
-                { status: 400, headers: CORS_HEADERS }
+                { status: 400 }
             );
         }
 
-        const video = await prisma.video.findFirst({
-            where: {
-                videoId
-            }
-        })
+        const [video, profile] = await Promise.all([
+            prisma.video.findUnique({ where: { videoId } }),
+            prisma.profile.findUnique({ where: { profileId } }),
+        ])
 
         if (!video) return NextResponse.json(
             { error: `video с таким videoId: ${videoId} нет` },
-            { status: 404, headers: CORS_HEADERS }
+            { status: 404 }
         )
-
-        const profile = await prisma.profile.findFirst({
-            where: {
-                profileId
-            }
-        })
 
         if (!profile) return NextResponse.json(
             { error: `Профиля с таким profileId: ${profileId} не нашлось` },
-            { status: 404, headers: CORS_HEADERS }
+            { status: 404 }
         )
 
         const reaction = await prisma.reaction.findUnique({
@@ -73,44 +63,72 @@ export async function PATCH(
             }
         })
 
-        let action: 'created' | 'updated' | 'removed'
+        let action: Action
+        let finalType: ReactionType | null = reactionType
 
-        if (reaction) {
-            if (reaction.reactionType === reactionType) {
-                await prisma.reaction.delete({
-                    where: {
-                        profileId_videoId: {
-                            profileId,
-                            videoId
-                        }
-                    }
-                })
+        await prisma.$transaction(async (tx) => {
+            if (reaction) {
+                if (reaction.reactionType === reactionType) {
+                    await tx.reaction.delete({
+                        where: {
+                            profileId_videoId: { profileId, videoId },
+                        },
+                    })
 
-                action = 'removed'
-            } else {
-                await prisma.reaction.update({
-                    where: {
-                        profileId_videoId: {
-                            profileId,
-                            videoId
-                        }
-                    },
-                    data: { reactionType }
-                })
+                    action = 'removed'
+                    finalType = null
+                } else {
+                    await tx.reaction.update({
+                        where: {
+                            profileId_videoId: { profileId, videoId },
+                        },
+                        data: { reactionType },
+                    })
 
-                action = 'updated'
-            }
-        } else {
-            await prisma.reaction.create({
-                data: {
-                    reactionType,
-                    profileId,
-                    videoId
+                    action = 'updated'
                 }
+            } else {
+                await tx.reaction.create({
+                    data: {
+                        reactionType,
+                        profileId,
+                        videoId,
+                    },
+                })
+
+                action = 'created'
+            }
+
+            const likedPlaylist = await tx.playlist.findUnique({
+                where: { profileId_type: { profileId, type: 'LIKED' } },
+                select: { playlistId: true },
             })
 
-            action = 'created'
-        }
+            if (likedPlaylist) {
+                if (finalType === 'LIKE') {
+                    await tx.playlistVideo.upsert({
+                        where: {
+                            playlistId_videoId: {
+                                playlistId: likedPlaylist.playlistId,
+                                videoId,
+                            },
+                        },
+                        update: {},
+                        create: {
+                            playlistId: likedPlaylist.playlistId,
+                            videoId,
+                        },
+                    })
+                } else {
+                    await tx.playlistVideo.deleteMany({
+                        where: {
+                            playlistId: likedPlaylist.playlistId,
+                            videoId,
+                        },
+                    })
+                }
+            }
+        })
 
         const [likes, disLikes] = await Promise.all([
             prisma.reaction.count({
@@ -140,7 +158,63 @@ export async function PATCH(
         console.error('Ошибка PATCH /reaction::', error);
         return NextResponse.json(
             { error: 'Внутренняя ошибка сервера' },
-            { status: 500, headers: CORS_HEADERS }
+            { status: 500 }
         );
     }
+}
+
+
+export async function GET(
+    req: NextRequest,
+    { params }: { params: Promise<{ videoId: string }> }
+) {
+
+    try {
+
+        const { videoId } = await params
+        const profileId = req.nextUrl.searchParams.get('profileId')
+
+        const video = await prisma.video.findFirst({
+            where: { videoId }
+        })
+
+        if (!video) return NextResponse.json(
+            { error: `Видео с таким ${videoId} не нашлось` },
+            { status: 404 }
+        )
+
+        const counts = await prisma.reaction.groupBy({
+            by: ['reactionType'],
+            where: { videoId },
+            _count: true
+        })
+
+        const likes = counts.find(c => c.reactionType === 'LIKE')?._count ?? 0
+        const disLikes = counts.find(c => c.reactionType === 'DISLIKE')?._count ?? 0
+
+
+        let userReaction: 'LIKE' | 'DISLIKE' | null = null
+
+        if (profileId) {
+            const reaction = await prisma.reaction.findUnique({
+                where: { profileId_videoId: { profileId, videoId } },
+                select: { reactionType: true }
+            })
+
+            userReaction = reaction?.reactionType ?? null
+        }
+
+        return NextResponse.json(
+            { data: { likes, disLikes, userReaction } },
+            { headers: CORS_HEADERS }
+        )
+
+    } catch (error) {
+        console.error('Ошибка:', error);
+        return NextResponse.json(
+            { error: 'Внутренняя ошибка сервера' },
+            { status: 500 }
+        );
+    }
+
 }

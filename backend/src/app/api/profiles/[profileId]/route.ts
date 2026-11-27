@@ -18,23 +18,6 @@ export async function GET(
                 avatar: true,
                 userName: true,
                 profileName: true,
-                subscriptions: {
-                    take: 10,
-                    orderBy: { createdAt: 'desc' },
-                    select: {
-                        channel: {
-                            select: {
-                                channelId: true,
-                                channelName: true,
-                                userName: true,
-                                subscribers: true,
-                                description: true,
-                                logo: true,
-                            }
-                        }
-
-                    }
-                },
                 channel: {
                     select: {
                         channelId: true,
@@ -56,7 +39,7 @@ export async function GET(
         console.error('Ошибка:', error);
         return NextResponse.json(
             { error: 'Внутренняя ошибка сервера' },
-            { status: 500, headers: CORS_HEADERS }
+            { status: 500 }
         );
     }
 

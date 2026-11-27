@@ -37,31 +37,32 @@ type ChannelSeed = {
     userName: string
     subscribers: number
     description: string
-    logo: string
+    logo: string,
+    preview: string,
 }
 
 export const channels: ChannelSeed[] = [
-    { channelName: 'Alice Vlogs', userName: 'alice_vlogs', subscribers: 0, description: 'Travel and lifestyle vlogs', logo: 'https://i.pravatar.cc/150?img=1' },
-    { channelName: 'Bob Tech', userName: 'bob_tech', subscribers: 0, description: 'Tech reviews and tutorials', logo: 'https://i.pravatar.cc/150?img=2' },
-    { channelName: 'Charlie Gaming', userName: 'charlie_gaming', subscribers: 0, description: 'Gaming montages and streams', logo: 'https://i.pravatar.cc/150?img=3' },
-    { channelName: 'Diana DIY', userName: 'diana_diy', subscribers: 0, description: 'DIY projects and crafts', logo: 'https://i.pravatar.cc/150?img=4' },
-    { channelName: 'Eve Science', userName: 'eve_science', subscribers: 0, description: 'Science experiments and facts', logo: 'https://i.pravatar.cc/150?img=5' },
-    { channelName: 'Frank Music', userName: 'frank_music', subscribers: 0, description: 'Music covers and originals', logo: 'https://i.pravatar.cc/150?img=6' },
-    { channelName: 'Grace Fitness', userName: 'grace_fitness', subscribers: 0, description: 'Workouts and healthy living', logo: 'https://i.pravatar.cc/150?img=7' },
-    { channelName: 'Henry Cooking', userName: 'henry_cooking', subscribers: 0, description: 'Recipes and cooking tips', logo: 'https://i.pravatar.cc/150?img=8' },
-    { channelName: 'Ivy Art', userName: 'ivy_art', subscribers: 0, description: 'Digital art and tutorials', logo: 'https://i.pravatar.cc/150?img=9' },
-    { channelName: 'Jack Travel', userName: 'jack_travel', subscribers: 0, description: 'Travel guides and vlogs', logo: 'https://i.pravatar.cc/150?img=10' },
-    { channelName: 'Kate Books', userName: 'kate_books', subscribers: 0, description: 'Book reviews and recommendations', logo: 'https://i.pravatar.cc/150?img=11' },
-    { channelName: 'Leo Sports', userName: 'leo_sports', subscribers: 0, description: 'Sports highlights and analysis', logo: 'https://i.pravatar.cc/150?img=12' },
-    { channelName: 'Mia Fashion', userName: 'mia_fashion', subscribers: 0, description: 'Fashion and style tips', logo: 'https://i.pravatar.cc/150?img=13' },
-    { channelName: 'Noah Gaming', userName: 'noah_gaming', subscribers: 0, description: 'Gameplay and reviews', logo: 'https://i.pravatar.cc/150?img=14' },
-    { channelName: 'Olivia DIY', userName: 'olivia_diy', subscribers: 0, description: 'Home decor and DIY', logo: 'https://i.pravatar.cc/150?img=15' },
-    { channelName: 'Paul Science', userName: 'paul_science', subscribers: 0, description: 'Science explained simply', logo: 'https://i.pravatar.cc/150?img=16' },
-    { channelName: 'Quinn Tech', userName: 'quinn_tech', subscribers: 0, description: 'Gadgets and tech news', logo: 'https://i.pravatar.cc/150?img=17' },
-    { channelName: 'Ruby Vlogs', userName: 'ruby_vlogs', subscribers: 0, description: 'Daily life and vlogs', logo: 'https://i.pravatar.cc/150?img=18' },
-    { channelName: 'Sam Photography', userName: 'sam_photography', subscribers: 0, description: 'Photography tips and shots', logo: 'https://i.pravatar.cc/150?img=19' },
-    { channelName: 'Tina Dance', userName: 'tina_dance', subscribers: 0, description: 'Dance tutorials and performances', logo: 'https://i.pravatar.cc/150?img=20' },
-]
+    { channelName: 'Alice Vlogs', userName: 'alice_vlogs', subscribers: 0, description: 'Travel and lifestyle vlogs', logo: 'https://i.pravatar.cc/150?img=1', preview: 'https://loremflickr.com/1280/720/travel,vlog?lock=101' },
+    { channelName: 'Bob Tech', userName: 'bob_tech', subscribers: 0, description: 'Tech reviews and tutorials', logo: 'https://i.pravatar.cc/150?img=2', preview: 'https://loremflickr.com/1280/720/technology,gadgets?lock=102' },
+    { channelName: 'Charlie Gaming', userName: 'charlie_gaming', subscribers: 0, description: 'Gaming montages and streams', logo: 'https://i.pravatar.cc/150?img=3', preview: 'https://loremflickr.com/1280/720/gaming,esports?lock=103' },
+    { channelName: 'Diana DIY', userName: 'diana_diy', subscribers: 0, description: 'DIY projects and crafts', logo: 'https://i.pravatar.cc/150?img=4', preview: 'https://loremflickr.com/1280/720/crafts,handmade?lock=104' },
+    { channelName: 'Eve Science', userName: 'eve_science', subscribers: 0, description: 'Science experiments and facts', logo: 'https://i.pravatar.cc/150?img=5', preview: 'https://loremflickr.com/1280/720/science,laboratory?lock=105' },
+    { channelName: 'Frank Music', userName: 'frank_music', subscribers: 0, description: 'Music covers and originals', logo: 'https://i.pravatar.cc/150?img=6', preview: 'https://loremflickr.com/1280/720/music,studio?lock=106' },
+    { channelName: 'Grace Fitness', userName: 'grace_fitness', subscribers: 0, description: 'Workouts and healthy living', logo: 'https://i.pravatar.cc/150?img=7', preview: 'https://loremflickr.com/1280/720/fitness,gym?lock=107' },
+    { channelName: 'Henry Cooking', userName: 'henry_cooking', subscribers: 0, description: 'Recipes and cooking tips', logo: 'https://i.pravatar.cc/150?img=8', preview: 'https://loremflickr.com/1280/720/cooking,kitchen?lock=108' },
+    { channelName: 'Ivy Art', userName: 'ivy_art', subscribers: 0, description: 'Digital art and tutorials', logo: 'https://i.pravatar.cc/150?img=9', preview: 'https://loremflickr.com/1280/720/art,painting?lock=109' },
+    { channelName: 'Jack Travel', userName: 'jack_travel', subscribers: 0, description: 'Travel guides and vlogs', logo: 'https://i.pravatar.cc/150?img=10', preview: 'https://loremflickr.com/1280/720/travel,mountains?lock=110' },
+    { channelName: 'Kate Books', userName: 'kate_books', subscribers: 0, description: 'Book reviews and recommendations', logo: 'https://i.pravatar.cc/150?img=11', preview: 'https://loremflickr.com/1280/720/books,library?lock=111' },
+    { channelName: 'Leo Sports', userName: 'leo_sports', subscribers: 0, description: 'Sports highlights and analysis', logo: 'https://i.pravatar.cc/150?img=12', preview: 'https://loremflickr.com/1280/720/sports,stadium?lock=112' },
+    { channelName: 'Mia Fashion', userName: 'mia_fashion', subscribers: 0, description: 'Fashion and style tips', logo: 'https://i.pravatar.cc/150?img=13', preview: 'https://loremflickr.com/1280/720/fashion,style?lock=113' },
+    { channelName: 'Noah Gaming', userName: 'noah_gaming', subscribers: 0, description: 'Gameplay and reviews', logo: 'https://i.pravatar.cc/150?img=14', preview: 'https://loremflickr.com/1280/720/videogames,controller?lock=114' },
+    { channelName: 'Olivia DIY', userName: 'olivia_diy', subscribers: 0, description: 'Home decor and DIY', logo: 'https://i.pravatar.cc/150?img=15', preview: 'https://loremflickr.com/1280/720/interior,decor?lock=115' },
+    { channelName: 'Paul Science', userName: 'paul_science', subscribers: 0, description: 'Science explained simply', logo: 'https://i.pravatar.cc/150?img=16', preview: 'https://loremflickr.com/1280/720/space,universe?lock=116' },
+    { channelName: 'Quinn Tech', userName: 'quinn_tech', subscribers: 0, description: 'Gadgets and tech news', logo: 'https://i.pravatar.cc/150?img=17', preview: 'https://loremflickr.com/1280/720/computer,code?lock=117' },
+    { channelName: 'Ruby Vlogs', userName: 'ruby_vlogs', subscribers: 0, description: 'Daily life and vlogs', logo: 'https://i.pravatar.cc/150?img=18', preview: 'https://loremflickr.com/1280/720/city,daily?lock=118' },
+    { channelName: 'Sam Photography', userName: 'sam_photography', subscribers: 0, description: 'Photography tips and shots', logo: 'https://i.pravatar.cc/150?img=19', preview: 'https://loremflickr.com/1280/720/photography,camera?lock=119' },
+    { channelName: 'Tina Dance', userName: 'tina_dance', subscribers: 0, description: 'Dance tutorials and performances', logo: 'https://i.pravatar.cc/150?img=20', preview: 'https://loremflickr.com/1280/720/dance,performance?lock=120' },
+];
 
 type SubscriptionSeed = {
     profileUserName: string
@@ -87,7 +88,7 @@ type VideoSeed = {
 }
 
 export const videos: VideoSeed[] = [
-    { slug: 'amazing-sunset', preview: 'https://picsum.photos/seed/1/640/360', title: 'Amazing Sunset', description: 'Beautiful sunset over the ocean', views: 1200, userNameCreator: 'alice_vlogs' },
+    { slug: 'amazing-sunset', preview: 'https://picsum.photos/seed/1/640/360', title: 'Amazing Sunset Amazing Sunset Amazing Sunset Amazing Sunset', description: 'Beautiful sunset over the ocean', views: 1200, userNameCreator: 'alice_vlogs' },
     { slug: 'city-night-lights', preview: 'https://picsum.photos/seed/2/640/360', title: 'City Night Lights', description: 'Night view of the city skyline', views: 2500, userNameCreator: 'alice_vlogs' },
     { slug: 'mountain-hiking', preview: 'https://picsum.photos/seed/3/640/360', title: 'Mountain Hiking', description: 'Hiking in the Rocky Mountains', views: 4500, userNameCreator: 'alice_vlogs' },
     { slug: 'cooking-pasta', preview: 'https://picsum.photos/seed/4/640/360', title: 'Cooking Pasta', description: 'How to make perfect pasta', views: 3100, userNameCreator: 'alice_vlogs' },

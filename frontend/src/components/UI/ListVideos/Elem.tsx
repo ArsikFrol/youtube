@@ -1,21 +1,36 @@
+'use client'
+
 import { ClosedCaption, UserCircle2, VolumeX } from "lucide-react"
 
 import { formatTimeAgo, formatViews } from "@/lib/formatDate"
 import { cn } from "@/lib/utils"
-import { TGetVideo } from "@/types/video"
+import { ThreeDots } from "./ThreeDots"
 
-type Props = {
-    obj: TGetVideo,
+type BaseContent = {
+    videoId: string
+    title: string
+    preview: string,
+    views: number,
+    createdAt: Date,
+    creator: {
+        channelId: string
+        channelName: string
+        subscribers: number
+    }
+}
+
+type Props<T extends BaseContent> = {
+    obj: T,
 
     clickVideo: (videoId: string) => void
 }
 
-export default function Elem(props: Props) {
+export default function Elem<T extends BaseContent>({ clickVideo, obj }: Props<T>) {
     return (
         <div className={cn(
-            "flex flex-col p-[10px] rounded-2xl h-[412px]",
+            "group flex flex-col justify-between p-[10px] rounded-2xl",
             'hover:bg-gray-100 transition-all duration-500 cursor-pointer'
-        )} onClick={() => props.clickVideo(props.obj.videoId)}>
+        )} onClick={() => clickVideo(obj.videoId)}>
             <div className='group relative w-full h-[300px] bg-gray-400 rounded-2xl'>
                 <div className={cn(
                     'absolute right-[20px] top-[10px]',
@@ -26,17 +41,20 @@ export default function Elem(props: Props) {
                     <ClosedCaption size={30} />
                 </div>
             </div>
-            <div className='flex items-center gap-x-[10px] my-[10px]'>
-                <UserCircle2 size={40} strokeWidth={1} />
-                <div className=''>
-                    <div className='font-medium text-[16px]'>{props.obj.title}</div>
-                    <div className=''>{props.obj.creator.channelName}</div>
+            <div className='flex justify-between'>
+                <div className='flex items-center gap-x-[10px] my-[10px]'>
+                    <UserCircle2 size={40} strokeWidth={1} />
+                    <div className=''>
+                        <div className='font-medium'>{obj.title}</div>
+                        <div className='font-light'>{obj.creator.channelName}</div>
+                    </div>
                 </div>
+                <ThreeDots />
             </div>
             <div className='flex items-center gap-x-[10px]'>
-                <div className=''>{formatViews(props.obj.views)} views</div>
+                <div className=''>{formatViews(obj.views)} views</div>
                 <div className=''>-</div>
-                <div className=''>{formatTimeAgo(props.obj.createdAt)}</div>
+                <div className=''>{formatTimeAgo(obj.createdAt)}</div>
             </div>
         </div>
     )

@@ -2,6 +2,7 @@ import { JSX, useId } from "react"
 import { Control, FieldValues, Path, useController } from "react-hook-form"
 
 import { cn } from "@/lib/utils"
+import { Error } from "./Error"
 
 type Props<T extends FieldValues> = {
     control: Control<T>
@@ -43,16 +44,7 @@ export function Checkbox<T extends FieldValues>({
                     {label}
                 </span>
             </label>
-            <div className={cn(
-                'grid transition-[grid-template-rows,opacity] duration-300 ease-out',
-                fieldState.error ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-            )}>
-                <div className="overflow-hidden">
-                    <span className="text-red-500 text-[13px]">
-                        {fieldState.error?.message ?? ''}
-                    </span>
-                </div>
-            </div>
+            <Error isError={fieldState.error?.message} />
         </div>
     )
 }

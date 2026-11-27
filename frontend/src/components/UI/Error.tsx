@@ -1,9 +1,7 @@
-import { FieldError } from "react-hook-form"
-
 import { cn } from "@/lib/utils"
 
 type Props = {
-    isError?: FieldError,
+    isError?: string,
 
     className?: string
 }
@@ -16,8 +14,8 @@ export function Error({ isError, className }: Props) {
             className,
         )}>
             <div className="overflow-hidden">
-                <div className="text-red-500 text-[14px] mt-[5px] font-light">
-                    {isError?.message ?? ''}
+                <div className="text-red-500 text-[14px] font-light">
+                    {isError}
                 </div>
             </div>
         </div>

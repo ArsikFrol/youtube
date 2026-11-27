@@ -1,13 +1,13 @@
 'use client'
 
-import { useCallback, useEffect } from "react"
+import { useCallback } from "react"
+import { useSearchParams } from "next/navigation"
 
 import Elem from "./Elem"
 import { useTypedRouter } from "@/hooks/useTypedRouter"
 import { useGetVideos } from "@/hooks/useVideos"
 import { ClipLoaderUI } from "../ClipLoader"
 import { Empty } from "./Empty"
-import { useSearchParams } from "next/navigation"
 
 export default function ListVideos() {
     const searchParams = useSearchParams()
@@ -23,7 +23,7 @@ export default function ListVideos() {
     if (!listVideos || listVideos.length === 0) return <Empty />
 
     return (
-        <div className="grid grid-cols-3 gap-x-[5px] gap-y-[20px] h-[calc(100vh-65px)] overflow-y-auto">
+        <div className="grid grid-cols-3 gap-x-[5px] h-[calc(100vh-65px)] overflow-y-auto pb-[20px]">
             {
                 listVideos.map((obj, index) => {
                     return (

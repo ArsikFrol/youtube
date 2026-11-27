@@ -1,5 +1,6 @@
-import { ReactionModel } from "../../../backend/src/generated/prisma/models";
-
-export type TGetReaction = ReactionModel & {
-
+export type GetReaction = {
+    reactionId: string;
+    reactionType: 'LIKE' | 'DISLIKE';
+    profileId: string;
+    videoId: string;
 }

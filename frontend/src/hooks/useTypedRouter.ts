@@ -11,13 +11,14 @@ export type TypeRoutes =
     | '/liked-videos'
     | '/your-videos'
     | '/downloads'
-    | `/@${string}`
+    | `/channels/@${string}`
     | `/videos/${string}`
     | `/videos?search=${string}`
     | '/signIn'
     | '/signUp'
     | '/personalDataPolicy'
     | '/obtainingAdvertising'
+    | '/settings'
 
 type TypedRouter = Omit<AppRouterInstance, 'push' | 'replace'> & {
     push: (path: TypeRoutes) => ReturnType<AppRouterInstance['push']>;

@@ -251,6 +251,7 @@ export type VideoWhereInput = {
   creator?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
   comments?: Prisma.CommentListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
+  playlistVideos?: Prisma.PlaylistVideoListRelationFilter
 }
 
 export type VideoOrderByWithRelationInput = {
@@ -266,6 +267,7 @@ export type VideoOrderByWithRelationInput = {
   creator?: Prisma.ChannelOrderByWithRelationInput
   comments?: Prisma.CommentOrderByRelationAggregateInput
   reactions?: Prisma.ReactionOrderByRelationAggregateInput
+  playlistVideos?: Prisma.PlaylistVideoOrderByRelationAggregateInput
 }
 
 export type VideoWhereUniqueInput = Prisma.AtLeast<{
@@ -284,6 +286,7 @@ export type VideoWhereUniqueInput = Prisma.AtLeast<{
   creator?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
   comments?: Prisma.CommentListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
+  playlistVideos?: Prisma.PlaylistVideoListRelationFilter
 }, "videoId" | "slug">
 
 export type VideoOrderByWithAggregationInput = {
@@ -330,6 +333,7 @@ export type VideoCreateInput = {
   creator: Prisma.ChannelCreateNestedOneWithoutVideosInput
   comments?: Prisma.CommentCreateNestedManyWithoutVideoInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutVideoInput
+  playlistVideos?: Prisma.PlaylistVideoCreateNestedManyWithoutVideoInput
 }
 
 export type VideoUncheckedCreateInput = {
@@ -344,6 +348,7 @@ export type VideoUncheckedCreateInput = {
   updatedAt?: Date | string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutVideoInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutVideoInput
+  playlistVideos?: Prisma.PlaylistVideoUncheckedCreateNestedManyWithoutVideoInput
 }
 
 export type VideoUpdateInput = {
@@ -358,6 +363,7 @@ export type VideoUpdateInput = {
   creator?: Prisma.ChannelUpdateOneRequiredWithoutVideosNestedInput
   comments?: Prisma.CommentUpdateManyWithoutVideoNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutVideoNestedInput
+  playlistVideos?: Prisma.PlaylistVideoUpdateManyWithoutVideoNestedInput
 }
 
 export type VideoUncheckedUpdateInput = {
@@ -372,6 +378,7 @@ export type VideoUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutVideoNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutVideoNestedInput
+  playlistVideos?: Prisma.PlaylistVideoUncheckedUpdateManyWithoutVideoNestedInput
 }
 
 export type VideoCreateManyInput = {
@@ -524,6 +531,20 @@ export type VideoUpdateOneRequiredWithoutCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VideoUpdateToOneWithWhereWithoutCommentsInput, Prisma.VideoUpdateWithoutCommentsInput>, Prisma.VideoUncheckedUpdateWithoutCommentsInput>
 }
 
+export type VideoCreateNestedOneWithoutPlaylistVideosInput = {
+  create?: Prisma.XOR<Prisma.VideoCreateWithoutPlaylistVideosInput, Prisma.VideoUncheckedCreateWithoutPlaylistVideosInput>
+  connectOrCreate?: Prisma.VideoCreateOrConnectWithoutPlaylistVideosInput
+  connect?: Prisma.VideoWhereUniqueInput
+}
+
+export type VideoUpdateOneRequiredWithoutPlaylistVideosNestedInput = {
+  create?: Prisma.XOR<Prisma.VideoCreateWithoutPlaylistVideosInput, Prisma.VideoUncheckedCreateWithoutPlaylistVideosInput>
+  connectOrCreate?: Prisma.VideoCreateOrConnectWithoutPlaylistVideosInput
+  upsert?: Prisma.VideoUpsertWithoutPlaylistVideosInput
+  connect?: Prisma.VideoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VideoUpdateToOneWithWhereWithoutPlaylistVideosInput, Prisma.VideoUpdateWithoutPlaylistVideosInput>, Prisma.VideoUncheckedUpdateWithoutPlaylistVideosInput>
+}
+
 export type VideoCreateNestedOneWithoutReactionsInput = {
   create?: Prisma.XOR<Prisma.VideoCreateWithoutReactionsInput, Prisma.VideoUncheckedCreateWithoutReactionsInput>
   connectOrCreate?: Prisma.VideoCreateOrConnectWithoutReactionsInput
@@ -549,6 +570,7 @@ export type VideoCreateWithoutCreatorInput = {
   updatedAt?: Date | string
   comments?: Prisma.CommentCreateNestedManyWithoutVideoInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutVideoInput
+  playlistVideos?: Prisma.PlaylistVideoCreateNestedManyWithoutVideoInput
 }
 
 export type VideoUncheckedCreateWithoutCreatorInput = {
@@ -562,6 +584,7 @@ export type VideoUncheckedCreateWithoutCreatorInput = {
   updatedAt?: Date | string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutVideoInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutVideoInput
+  playlistVideos?: Prisma.PlaylistVideoUncheckedCreateNestedManyWithoutVideoInput
 }
 
 export type VideoCreateOrConnectWithoutCreatorInput = {
@@ -616,6 +639,7 @@ export type VideoCreateWithoutCommentsInput = {
   updatedAt?: Date | string
   creator: Prisma.ChannelCreateNestedOneWithoutVideosInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutVideoInput
+  playlistVideos?: Prisma.PlaylistVideoCreateNestedManyWithoutVideoInput
 }
 
 export type VideoUncheckedCreateWithoutCommentsInput = {
@@ -629,6 +653,7 @@ export type VideoUncheckedCreateWithoutCommentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutVideoInput
+  playlistVideos?: Prisma.PlaylistVideoUncheckedCreateNestedManyWithoutVideoInput
 }
 
 export type VideoCreateOrConnectWithoutCommentsInput = {
@@ -658,6 +683,7 @@ export type VideoUpdateWithoutCommentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.ChannelUpdateOneRequiredWithoutVideosNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutVideoNestedInput
+  playlistVideos?: Prisma.PlaylistVideoUpdateManyWithoutVideoNestedInput
 }
 
 export type VideoUncheckedUpdateWithoutCommentsInput = {
@@ -670,6 +696,79 @@ export type VideoUncheckedUpdateWithoutCommentsInput = {
   creatorId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutVideoNestedInput
+  playlistVideos?: Prisma.PlaylistVideoUncheckedUpdateManyWithoutVideoNestedInput
+}
+
+export type VideoCreateWithoutPlaylistVideosInput = {
+  videoId?: string
+  preview: string
+  title: string
+  description: string
+  slug: string
+  views?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator: Prisma.ChannelCreateNestedOneWithoutVideosInput
+  comments?: Prisma.CommentCreateNestedManyWithoutVideoInput
+  reactions?: Prisma.ReactionCreateNestedManyWithoutVideoInput
+}
+
+export type VideoUncheckedCreateWithoutPlaylistVideosInput = {
+  videoId?: string
+  preview: string
+  title: string
+  description: string
+  slug: string
+  views?: number
+  creatorId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutVideoInput
+  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutVideoInput
+}
+
+export type VideoCreateOrConnectWithoutPlaylistVideosInput = {
+  where: Prisma.VideoWhereUniqueInput
+  create: Prisma.XOR<Prisma.VideoCreateWithoutPlaylistVideosInput, Prisma.VideoUncheckedCreateWithoutPlaylistVideosInput>
+}
+
+export type VideoUpsertWithoutPlaylistVideosInput = {
+  update: Prisma.XOR<Prisma.VideoUpdateWithoutPlaylistVideosInput, Prisma.VideoUncheckedUpdateWithoutPlaylistVideosInput>
+  create: Prisma.XOR<Prisma.VideoCreateWithoutPlaylistVideosInput, Prisma.VideoUncheckedCreateWithoutPlaylistVideosInput>
+  where?: Prisma.VideoWhereInput
+}
+
+export type VideoUpdateToOneWithWhereWithoutPlaylistVideosInput = {
+  where?: Prisma.VideoWhereInput
+  data: Prisma.XOR<Prisma.VideoUpdateWithoutPlaylistVideosInput, Prisma.VideoUncheckedUpdateWithoutPlaylistVideosInput>
+}
+
+export type VideoUpdateWithoutPlaylistVideosInput = {
+  videoId?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  views?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.ChannelUpdateOneRequiredWithoutVideosNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutVideoNestedInput
+  reactions?: Prisma.ReactionUpdateManyWithoutVideoNestedInput
+}
+
+export type VideoUncheckedUpdateWithoutPlaylistVideosInput = {
+  videoId?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  views?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutVideoNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutVideoNestedInput
 }
 
@@ -684,6 +783,7 @@ export type VideoCreateWithoutReactionsInput = {
   updatedAt?: Date | string
   creator: Prisma.ChannelCreateNestedOneWithoutVideosInput
   comments?: Prisma.CommentCreateNestedManyWithoutVideoInput
+  playlistVideos?: Prisma.PlaylistVideoCreateNestedManyWithoutVideoInput
 }
 
 export type VideoUncheckedCreateWithoutReactionsInput = {
@@ -697,6 +797,7 @@ export type VideoUncheckedCreateWithoutReactionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutVideoInput
+  playlistVideos?: Prisma.PlaylistVideoUncheckedCreateNestedManyWithoutVideoInput
 }
 
 export type VideoCreateOrConnectWithoutReactionsInput = {
@@ -726,6 +827,7 @@ export type VideoUpdateWithoutReactionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.ChannelUpdateOneRequiredWithoutVideosNestedInput
   comments?: Prisma.CommentUpdateManyWithoutVideoNestedInput
+  playlistVideos?: Prisma.PlaylistVideoUpdateManyWithoutVideoNestedInput
 }
 
 export type VideoUncheckedUpdateWithoutReactionsInput = {
@@ -739,6 +841,7 @@ export type VideoUncheckedUpdateWithoutReactionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutVideoNestedInput
+  playlistVideos?: Prisma.PlaylistVideoUncheckedUpdateManyWithoutVideoNestedInput
 }
 
 export type VideoCreateManyCreatorInput = {
@@ -763,6 +866,7 @@ export type VideoUpdateWithoutCreatorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.CommentUpdateManyWithoutVideoNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutVideoNestedInput
+  playlistVideos?: Prisma.PlaylistVideoUpdateManyWithoutVideoNestedInput
 }
 
 export type VideoUncheckedUpdateWithoutCreatorInput = {
@@ -776,6 +880,7 @@ export type VideoUncheckedUpdateWithoutCreatorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutVideoNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutVideoNestedInput
+  playlistVideos?: Prisma.PlaylistVideoUncheckedUpdateManyWithoutVideoNestedInput
 }
 
 export type VideoUncheckedUpdateManyWithoutCreatorInput = {
@@ -797,11 +902,13 @@ export type VideoUncheckedUpdateManyWithoutCreatorInput = {
 export type VideoCountOutputType = {
   comments: number
   reactions: number
+  playlistVideos: number
 }
 
 export type VideoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   comments?: boolean | VideoCountOutputTypeCountCommentsArgs
   reactions?: boolean | VideoCountOutputTypeCountReactionsArgs
+  playlistVideos?: boolean | VideoCountOutputTypeCountPlaylistVideosArgs
 }
 
 /**
@@ -828,6 +935,13 @@ export type VideoCountOutputTypeCountReactionsArgs<ExtArgs extends runtime.Types
   where?: Prisma.ReactionWhereInput
 }
 
+/**
+ * VideoCountOutputType without action
+ */
+export type VideoCountOutputTypeCountPlaylistVideosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlaylistVideoWhereInput
+}
+
 
 export type VideoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   videoId?: boolean
@@ -842,6 +956,7 @@ export type VideoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   creator?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
   comments?: boolean | Prisma.Video$commentsArgs<ExtArgs>
   reactions?: boolean | Prisma.Video$reactionsArgs<ExtArgs>
+  playlistVideos?: boolean | Prisma.Video$playlistVideosArgs<ExtArgs>
   _count?: boolean | Prisma.VideoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["video"]>
 
@@ -888,6 +1003,7 @@ export type VideoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   creator?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
   comments?: boolean | Prisma.Video$commentsArgs<ExtArgs>
   reactions?: boolean | Prisma.Video$reactionsArgs<ExtArgs>
+  playlistVideos?: boolean | Prisma.Video$playlistVideosArgs<ExtArgs>
   _count?: boolean | Prisma.VideoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type VideoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -903,6 +1019,7 @@ export type $VideoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     creator: Prisma.$ChannelPayload<ExtArgs>
     comments: Prisma.$CommentPayload<ExtArgs>[]
     reactions: Prisma.$ReactionPayload<ExtArgs>[]
+    playlistVideos: Prisma.$PlaylistVideoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     videoId: string
@@ -1311,6 +1428,7 @@ export interface Prisma__VideoClient<T, Null = never, ExtArgs extends runtime.Ty
   creator<T extends Prisma.ChannelDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChannelDefaultArgs<ExtArgs>>): Prisma.Prisma__ChannelClient<runtime.Types.Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   comments<T extends Prisma.Video$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Video$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reactions<T extends Prisma.Video$reactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Video$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  playlistVideos<T extends Prisma.Video$playlistVideosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Video$playlistVideosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlaylistVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1795,6 +1913,30 @@ export type Video$reactionsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ReactionScalarFieldEnum | Prisma.ReactionScalarFieldEnum[]
+}
+
+/**
+ * Video.playlistVideos
+ */
+export type Video$playlistVideosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlaylistVideo
+   */
+  select?: Prisma.PlaylistVideoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlaylistVideo
+   */
+  omit?: Prisma.PlaylistVideoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlaylistVideoInclude<ExtArgs> | null
+  where?: Prisma.PlaylistVideoWhereInput
+  orderBy?: Prisma.PlaylistVideoOrderByWithRelationInput | Prisma.PlaylistVideoOrderByWithRelationInput[]
+  cursor?: Prisma.PlaylistVideoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlaylistVideoScalarFieldEnum | Prisma.PlaylistVideoScalarFieldEnum[]
 }
 
 /**

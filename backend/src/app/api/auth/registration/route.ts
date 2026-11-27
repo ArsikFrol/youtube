@@ -3,7 +3,7 @@ import { CORS_HEADERS } from "../../../../lib/cors";
 import { prisma } from "../../../../lib/prisma";
 
 export async function OPTIONS() {
-    return new NextResponse(null, { status: 204, headers: CORS_HEADERS })
+    return new NextResponse(null, { status: 204 })
 }
 
 type Body = {
@@ -29,7 +29,7 @@ export async function POST(
         if (existing) {
             return NextResponse.json(
                 { error: 'Профиль уже существует' },
-                { status: 409, headers: CORS_HEADERS },
+                { status: 409 },
             )
         }
 
@@ -39,8 +39,28 @@ export async function POST(
                 profileName: body.name,
                 avatar: '',
                 email: body.email,
-                password: body.password
+                password: body.password,
             },
+        })
+
+        await prisma.playlist.createMany({
+            data: [
+                {
+                    profileId: profile.profileId,
+                    title: 'Понравившиеся',
+                    type: 'LIKED'
+                },
+                {
+                    profileId: profile.profileId,
+                    title: 'Посмотреть позже',
+                    type: 'WATCH_LATER'
+                },
+                {
+                    profileId: profile.profileId,
+                    title: 'История',
+                    type: 'HISTORY'
+                }
+            ]
         })
 
         return NextResponse.json(profile,
@@ -51,7 +71,7 @@ export async function POST(
         console.error('Ошибка:', error);
         return NextResponse.json(
             { error: 'Внутренняя ошибка сервера' },
-            { status: 500, headers: CORS_HEADERS }
+            { status: 500 }
         );
     }
 

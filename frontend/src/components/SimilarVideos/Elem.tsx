@@ -3,10 +3,10 @@ import { ClosedCaption, UserCircle2, VolumeX } from "lucide-react"
 import { TypeRoutes } from "@/hooks/useTypedRouter"
 import { formatTimeAgo, formatViews } from "@/lib/formatDate"
 import { cn } from "@/lib/utils"
-import { TGetVideo } from "@/types/video"
+import { GetVideo } from "@/types/video"
 
 type Props = {
-    obj: TGetVideo,
+    obj: GetVideo,
 
     clickVideo: (link: TypeRoutes) => void
 }
@@ -14,10 +14,10 @@ type Props = {
 export default function Elem(props: Props) {
     return (
         <div className={cn(
-            "flex gap-x-[10px] p-[5px] rounded-2xl",
+            "grid grid-cols-[330px_auto] gap-x-[10px] p-[5px] rounded-2xl",
             'hover:bg-gray-100 transition-colors duration-500 cursor-pointer'
         )} onClick={() => props.clickVideo(`/videos/${props.obj.videoId}`)}>
-            <div className='group relative w-[330px] h-[200px] bg-gray-400 rounded-2xl'>
+            <div className='group relative h-[200px] bg-gray-400 rounded-2xl'>
                 <div className={cn(
                     'absolute right-[20px] top-[10px]',
                     'flex items-center flex-col gap-y-[10px]',
@@ -27,7 +27,7 @@ export default function Elem(props: Props) {
                     <ClosedCaption size={24} />
                 </div>
             </div>
-            <div className='w-[210px]'>
+            <div className=''>
                 <div className='font-medium'>{props.obj.title}</div>
                 <div className='flex items-center gap-x-[5px] my-[5px]'>
                     <UserCircle2 size={30} strokeWidth={1} />

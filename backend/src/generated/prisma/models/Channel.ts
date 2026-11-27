@@ -41,6 +41,7 @@ export type ChannelMinAggregateOutputType = {
   subscribers: number | null
   description: string | null
   logo: string | null
+  preview: string | null
   ownerId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,6 +54,7 @@ export type ChannelMaxAggregateOutputType = {
   subscribers: number | null
   description: string | null
   logo: string | null
+  preview: string | null
   ownerId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,6 +67,7 @@ export type ChannelCountAggregateOutputType = {
   subscribers: number
   description: number
   logo: number
+  preview: number
   ownerId: number
   createdAt: number
   updatedAt: number
@@ -87,6 +90,7 @@ export type ChannelMinAggregateInputType = {
   subscribers?: true
   description?: true
   logo?: true
+  preview?: true
   ownerId?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +103,7 @@ export type ChannelMaxAggregateInputType = {
   subscribers?: true
   description?: true
   logo?: true
+  preview?: true
   ownerId?: true
   createdAt?: true
   updatedAt?: true
@@ -111,6 +116,7 @@ export type ChannelCountAggregateInputType = {
   subscribers?: true
   description?: true
   logo?: true
+  preview?: true
   ownerId?: true
   createdAt?: true
   updatedAt?: true
@@ -210,6 +216,7 @@ export type ChannelGroupByOutputType = {
   subscribers: number
   description: string
   logo: string
+  preview: string
   ownerId: string
   createdAt: Date
   updatedAt: Date
@@ -245,6 +252,7 @@ export type ChannelWhereInput = {
   subscribers?: Prisma.IntFilter<"Channel"> | number
   description?: Prisma.StringFilter<"Channel"> | string
   logo?: Prisma.StringFilter<"Channel"> | string
+  preview?: Prisma.StringFilter<"Channel"> | string
   ownerId?: Prisma.StringFilter<"Channel"> | string
   createdAt?: Prisma.DateTimeFilter<"Channel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Channel"> | Date | string
@@ -260,6 +268,7 @@ export type ChannelOrderByWithRelationInput = {
   subscribers?: Prisma.SortOrder
   description?: Prisma.SortOrder
   logo?: Prisma.SortOrder
+  preview?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -279,6 +288,7 @@ export type ChannelWhereUniqueInput = Prisma.AtLeast<{
   subscribers?: Prisma.IntFilter<"Channel"> | number
   description?: Prisma.StringFilter<"Channel"> | string
   logo?: Prisma.StringFilter<"Channel"> | string
+  preview?: Prisma.StringFilter<"Channel"> | string
   createdAt?: Prisma.DateTimeFilter<"Channel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Channel"> | Date | string
   profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
@@ -293,6 +303,7 @@ export type ChannelOrderByWithAggregationInput = {
   subscribers?: Prisma.SortOrder
   description?: Prisma.SortOrder
   logo?: Prisma.SortOrder
+  preview?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -313,6 +324,7 @@ export type ChannelScalarWhereWithAggregatesInput = {
   subscribers?: Prisma.IntWithAggregatesFilter<"Channel"> | number
   description?: Prisma.StringWithAggregatesFilter<"Channel"> | string
   logo?: Prisma.StringWithAggregatesFilter<"Channel"> | string
+  preview?: Prisma.StringWithAggregatesFilter<"Channel"> | string
   ownerId?: Prisma.StringWithAggregatesFilter<"Channel"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Channel"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Channel"> | Date | string
@@ -325,6 +337,7 @@ export type ChannelCreateInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   createdAt?: Date | string
   updatedAt?: Date | string
   profile: Prisma.ProfileCreateNestedOneWithoutChannelInput
@@ -339,6 +352,7 @@ export type ChannelUncheckedCreateInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   ownerId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -353,6 +367,7 @@ export type ChannelUpdateInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profile?: Prisma.ProfileUpdateOneRequiredWithoutChannelNestedInput
@@ -367,6 +382,7 @@ export type ChannelUncheckedUpdateInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -381,6 +397,7 @@ export type ChannelCreateManyInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   ownerId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -393,6 +410,7 @@ export type ChannelUpdateManyMutationInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -404,6 +422,7 @@ export type ChannelUncheckedUpdateManyInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -416,6 +435,7 @@ export type ChannelCountOrderByAggregateInput = {
   subscribers?: Prisma.SortOrder
   description?: Prisma.SortOrder
   logo?: Prisma.SortOrder
+  preview?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -432,6 +452,7 @@ export type ChannelMaxOrderByAggregateInput = {
   subscribers?: Prisma.SortOrder
   description?: Prisma.SortOrder
   logo?: Prisma.SortOrder
+  preview?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -444,6 +465,7 @@ export type ChannelMinOrderByAggregateInput = {
   subscribers?: Prisma.SortOrder
   description?: Prisma.SortOrder
   logo?: Prisma.SortOrder
+  preview?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -546,6 +568,7 @@ export type ChannelCreateWithoutProfileInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   createdAt?: Date | string
   updatedAt?: Date | string
   videos?: Prisma.VideoCreateNestedManyWithoutCreatorInput
@@ -559,6 +582,7 @@ export type ChannelUncheckedCreateWithoutProfileInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   createdAt?: Date | string
   updatedAt?: Date | string
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutCreatorInput
@@ -588,6 +612,7 @@ export type ChannelUpdateWithoutProfileInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videos?: Prisma.VideoUpdateManyWithoutCreatorNestedInput
@@ -601,6 +626,7 @@ export type ChannelUncheckedUpdateWithoutProfileInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videos?: Prisma.VideoUncheckedUpdateManyWithoutCreatorNestedInput
@@ -614,6 +640,7 @@ export type ChannelCreateWithoutSubscriptionsInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   createdAt?: Date | string
   updatedAt?: Date | string
   profile: Prisma.ProfileCreateNestedOneWithoutChannelInput
@@ -627,6 +654,7 @@ export type ChannelUncheckedCreateWithoutSubscriptionsInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   ownerId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -656,6 +684,7 @@ export type ChannelUpdateWithoutSubscriptionsInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profile?: Prisma.ProfileUpdateOneRequiredWithoutChannelNestedInput
@@ -669,6 +698,7 @@ export type ChannelUncheckedUpdateWithoutSubscriptionsInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -682,6 +712,7 @@ export type ChannelCreateWithoutVideosInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   createdAt?: Date | string
   updatedAt?: Date | string
   profile: Prisma.ProfileCreateNestedOneWithoutChannelInput
@@ -695,6 +726,7 @@ export type ChannelUncheckedCreateWithoutVideosInput = {
   subscribers?: number
   description: string
   logo: string
+  preview: string
   ownerId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -724,6 +756,7 @@ export type ChannelUpdateWithoutVideosInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profile?: Prisma.ProfileUpdateOneRequiredWithoutChannelNestedInput
@@ -737,6 +770,7 @@ export type ChannelUncheckedUpdateWithoutVideosInput = {
   subscribers?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
   logo?: Prisma.StringFieldUpdateOperationsInput | string
+  preview?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -790,6 +824,7 @@ export type ChannelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   subscribers?: boolean
   description?: boolean
   logo?: boolean
+  preview?: boolean
   ownerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -806,6 +841,7 @@ export type ChannelSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   subscribers?: boolean
   description?: boolean
   logo?: boolean
+  preview?: boolean
   ownerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -819,6 +855,7 @@ export type ChannelSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   subscribers?: boolean
   description?: boolean
   logo?: boolean
+  preview?: boolean
   ownerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -832,12 +869,13 @@ export type ChannelSelectScalar = {
   subscribers?: boolean
   description?: boolean
   logo?: boolean
+  preview?: boolean
   ownerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"channelId" | "channelName" | "userName" | "subscribers" | "description" | "logo" | "ownerId" | "createdAt" | "updatedAt", ExtArgs["result"]["channel"]>
+export type ChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"channelId" | "channelName" | "userName" | "subscribers" | "description" | "logo" | "preview" | "ownerId" | "createdAt" | "updatedAt", ExtArgs["result"]["channel"]>
 export type ChannelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
   videos?: boolean | Prisma.Channel$videosArgs<ExtArgs>
@@ -865,6 +903,7 @@ export type $ChannelPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     subscribers: number
     description: string
     logo: string
+    preview: string
     ownerId: string
     createdAt: Date
     updatedAt: Date
@@ -1300,6 +1339,7 @@ export interface ChannelFieldRefs {
   readonly subscribers: Prisma.FieldRef<"Channel", 'Int'>
   readonly description: Prisma.FieldRef<"Channel", 'String'>
   readonly logo: Prisma.FieldRef<"Channel", 'String'>
+  readonly preview: Prisma.FieldRef<"Channel", 'String'>
   readonly ownerId: Prisma.FieldRef<"Channel", 'String'>
   readonly createdAt: Prisma.FieldRef<"Channel", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Channel", 'DateTime'>

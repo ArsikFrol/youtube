@@ -14,6 +14,8 @@ import { Actions } from "./Actions/Actions";
 
 export default function Profile() {
     const [showActions, setShowActions] = useState<boolean>(false)
+    const [showNotification, setShowNotification] = useState<boolean>(false)
+
     const ref = useRef<HTMLDivElement>(null)
 
     const { status } = useSession()
@@ -47,7 +49,7 @@ export default function Profile() {
                     <Avatar />
                 </div>
             </div>
-            <Actions showActions={showActions} />
+            <Actions showActions={showActions} setShowActions={setShowActions} />
         </div>
     )
 }

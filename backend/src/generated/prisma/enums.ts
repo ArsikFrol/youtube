@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const PlaylistType = {
+  LIKED: 'LIKED',
+  WATCH_LATER: 'WATCH_LATER',
+  HISTORY: 'HISTORY'
+} as const
+
+export type PlaylistType = (typeof PlaylistType)[keyof typeof PlaylistType]
+
+
 export const ReactionType = {
   LIKE: 'LIKE',
   DISLIKE: 'DISLIKE'

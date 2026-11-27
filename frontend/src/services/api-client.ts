@@ -5,6 +5,7 @@ import * as reaction from './reaction'
 import * as comment from './comment'
 import * as search from './search'
 import * as profile from './profile'
+import * as channel from './channel'
 
 export const Api = {
     video,
@@ -13,5 +14,6 @@ export const Api = {
     reaction,
     comment,
     search,
-    profile
+    profile,
+    channel
 }

@@ -99,6 +99,23 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type EnumPlaylistTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PlaylistType | Prisma.EnumPlaylistTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PlaylistType[] | Prisma.ListEnumPlaylistTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PlaylistType[] | Prisma.ListEnumPlaylistTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPlaylistTypeFilter<$PrismaModel> | $Enums.PlaylistType
+}
+
+export type EnumPlaylistTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PlaylistType | Prisma.EnumPlaylistTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PlaylistType[] | Prisma.ListEnumPlaylistTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PlaylistType[] | Prisma.ListEnumPlaylistTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPlaylistTypeWithAggregatesFilter<$PrismaModel> | $Enums.PlaylistType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPlaylistTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPlaylistTypeFilter<$PrismaModel>
+}
+
 export type EnumReactionTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.ReactionType | Prisma.EnumReactionTypeFieldRefInput<$PrismaModel>
   in?: $Enums.ReactionType[] | Prisma.ListEnumReactionTypeFieldRefInput<$PrismaModel>
@@ -225,6 +242,23 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
+}
+
+export type NestedEnumPlaylistTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PlaylistType | Prisma.EnumPlaylistTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PlaylistType[] | Prisma.ListEnumPlaylistTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PlaylistType[] | Prisma.ListEnumPlaylistTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPlaylistTypeFilter<$PrismaModel> | $Enums.PlaylistType
+}
+
+export type NestedEnumPlaylistTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PlaylistType | Prisma.EnumPlaylistTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PlaylistType[] | Prisma.ListEnumPlaylistTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PlaylistType[] | Prisma.ListEnumPlaylistTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPlaylistTypeWithAggregatesFilter<$PrismaModel> | $Enums.PlaylistType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPlaylistTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPlaylistTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumReactionTypeFilter<$PrismaModel = never> = {

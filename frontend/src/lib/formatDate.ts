@@ -1,3 +1,5 @@
+import { HistoryVideo } from "@/types/video";
+
 export function formatTimeAgo(date: Date): string {
     const dateObj = date instanceof Date ? date : date ? new Date(date) : null;
 
@@ -39,4 +41,49 @@ export function formatViews(views: number): string {
     } else {
         return views.toString();
     }
+}
+
+type HistoryGroup = {
+    label: string
+    videos: HistoryVideo[]
+}
+
+export function groupByDate(videos: HistoryVideo[]): HistoryGroup[] {
+    const now = new Date()
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+
+    const yesterday = new Date(startOfToday)
+    yesterday.setDate(yesterday.getDate() - 1)
+
+    const weekAgo = new Date(startOfToday)
+    weekAgo.setDate(weekAgo.getDate() - 7)
+
+    const monthAgo = new Date(startOfToday)
+    monthAgo.setMonth(monthAgo.getMonth() - 1)
+
+    const yearStart = new Date(now.getFullYear(), 0, 1)
+
+    const groups: Record<string, HistoryVideo[]> = {
+        'Сегодня': [],
+        'Вчера': [],
+        'На этой неделе': [],
+        'В этом месяце': [],
+        'В этом году': [],
+        'Давнее время': [],
+    }
+
+    for (const item of videos) {
+        const date = new Date(item.addedAt)
+
+        if (date >= startOfToday) groups['Сегодня'].push(item)
+        else if (date >= yesterday) groups['Вчера'].push(item)
+        else if (date >= weekAgo) groups['На этой неделе'].push(item)
+        else if (date >= monthAgo) groups['В этом месяце'].push(item)
+        else if (date >= yearStart) groups['В этом году'].push(item)
+        else groups['Давнее время'].push(item)
+    }
+
+    return Object.entries(groups)
+        .filter(([, list]) => list.length > 0)
+        .map(([label, list]) => ({ label, videos: list }))
 }

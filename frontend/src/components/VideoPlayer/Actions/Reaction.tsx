@@ -1,41 +1,25 @@
 'use client'
 
 import { ThumbsDown, ThumbsUp } from "lucide-react"
-import React, { useState } from "react"
 
 import { formatViews } from "@/lib/formatDate"
-import { TGetVideo } from "@/types"
 import { cn } from "@/lib/utils"
-import { usePatchReaction } from "@/hooks/usePatchReaction"
-import useProfile from "@/store/profile/profile"
+import { GetVideo } from "@/types/video"
+import { useAuthStore } from "@/store/AuthStore"
+import { useReaction } from "@/hooks/useReaction"
+import React from "react"
 
-type Props = {
-    objVideo: TGetVideo
-}
+export default function Reaction({ objVideo }: { objVideo: GetVideo }) {
 
-type TReaction = 'LIKE' | 'DISLIKE' | null
+    const { userId } = useAuthStore()
 
-export default function Reaction(props: Props) {
-
-    const [reaction, setReaction] = useState<TReaction>(props.objVideo.reaction)
-
-    const { profileId } = useProfile()
-
-    const {
-        likes,
-        disLikes,
-        toggleReaction
-    } = usePatchReaction(props.objVideo.videoId, profileId, props.objVideo.likes, props.objVideo.disLikes)
+    const { reactions, toggleReaction } = useReaction(objVideo.videoId, userId ?? '')
 
     const clickLike = () => {
-        setReaction('LIKE')
-
         toggleReaction('LIKE')
     }
 
     const clickDisLike = () => {
-        setReaction('DISLIKE')
-
         toggleReaction('DISLIKE')
     }
 
@@ -48,10 +32,12 @@ export default function Reaction(props: Props) {
                 {
                     React.cloneElement(<ThumbsUp size={30} strokeWidth={1.5}
                         className="group-hover:scale-101 transition-all duration-300 cursor-pointer" />, {
-                        fill: reaction === 'LIKE' ? 'black' : 'white'
+                        fill: reactions?.userReaction === 'LIKE' ? 'black' : 'white'
                     })
                 }
-                <div className='text-[16px] font-medium'>{formatViews(likes)}</div>
+                <div className='text-[16px] font-medium'>
+                    {formatViews(reactions?.likes ?? 0)}
+                </div>
             </div>
             <div className='w-[1px] h-[18px] bg-gray-200'></div>
             <div className={cn(
@@ -61,10 +47,10 @@ export default function Reaction(props: Props) {
                 {
                     React.cloneElement(<ThumbsDown size={30} strokeWidth={1.5}
                         className="group-hover:scale-101 transition-all duration-300 cursor-pointer" />, {
-                        fill: reaction === 'DISLIKE' ? 'black' : 'white'
+                        fill: reactions?.userReaction === 'DISLIKE' ? 'black' : 'white'
                     })
                 }
-                <div className='text-[16px] font-medium'>{formatViews(disLikes)}</div>
+                <div className='text-[16px] font-medium'>{formatViews(reactions?.disLikes ?? 0)}</div>
             </div>
         </div>
     )

@@ -44,7 +44,7 @@ export async function GET(
         console.error('Ошибка:', error);
         return NextResponse.json(
             { error: 'Внутренняя ошибка сервера' },
-            { status: 500, headers: CORS_HEADERS }
+            { status: 500 }
         );
     }
 }

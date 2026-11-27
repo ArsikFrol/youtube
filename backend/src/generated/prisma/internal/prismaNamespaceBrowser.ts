@@ -53,6 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Channel: 'Channel',
   Comment: 'Comment',
+  Playlist: 'Playlist',
+  PlaylistVideo: 'PlaylistVideo',
   Profile: 'Profile',
   Reaction: 'Reaction',
   Search: 'Search',
@@ -83,6 +85,7 @@ export const ChannelScalarFieldEnum = {
   subscribers: 'subscribers',
   description: 'description',
   logo: 'logo',
+  preview: 'preview',
   ownerId: 'ownerId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -101,6 +104,27 @@ export const CommentScalarFieldEnum = {
 } as const
 
 export type CommentScalarFieldEnum = (typeof CommentScalarFieldEnum)[keyof typeof CommentScalarFieldEnum]
+
+
+export const PlaylistScalarFieldEnum = {
+  playlistId: 'playlistId',
+  title: 'title',
+  type: 'type',
+  profileId: 'profileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlaylistScalarFieldEnum = (typeof PlaylistScalarFieldEnum)[keyof typeof PlaylistScalarFieldEnum]
+
+
+export const PlaylistVideoScalarFieldEnum = {
+  addedAt: 'addedAt',
+  playlistId: 'playlistId',
+  videoId: 'videoId'
+} as const
+
+export type PlaylistVideoScalarFieldEnum = (typeof PlaylistVideoScalarFieldEnum)[keyof typeof PlaylistVideoScalarFieldEnum]
 
 
 export const ProfileScalarFieldEnum = {

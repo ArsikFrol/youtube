@@ -3,7 +3,7 @@
 import { SearchIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useClickAway } from "react-use"
-import { useSearchParams } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
 
 import { cn } from "@/lib/utils"
 import { List } from "./List"
@@ -11,7 +11,10 @@ import { useTypedRouter } from "@/hooks/useTypedRouter"
 
 export default function Search() {
     const searchParams = useSearchParams()
+    const pathName = usePathname()
     const router = useTypedRouter()
+
+    const page = pathName.split('/')[1]
 
     const [value, setValue] = useState<string>('')
     const [showList, setShowList] = useState<boolean>(false)
@@ -19,7 +22,8 @@ export default function Search() {
     const ref = useRef<HTMLDivElement>(null)
 
     const clickSearchIcon = () => {
-        router.push(`/videos?search=${value}`)
+        if (value.length) router.push(`/videos?search=${value}`)
+
         setShowList(false)
     }
 
@@ -48,6 +52,8 @@ export default function Search() {
     }, [])
 
     useClickAway(ref, () => setShowList(false))
+
+    if (page === 'settings' || page === 'history' || page === 'liked-videos' || page === 'watch-later') return
 
     return (
         <div ref={ref} className="flex flex-col">

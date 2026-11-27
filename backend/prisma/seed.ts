@@ -30,6 +30,7 @@ async function up() {
             description: ch.description,
             logo: ch.logo,
             ownerId,
+            preview: ch.preview
         }
     })
 

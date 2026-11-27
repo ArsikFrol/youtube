@@ -7,6 +7,7 @@ model Channel {
     subscribers Int    @default(0)
     description String
     logo        String
+    preview     String
 
     ownerId String  @unique @map("owner_id")
     profile Profile @relation(fields: [ownerId], references: [profileId])

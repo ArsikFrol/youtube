@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang="en" className={geistRoboto.className}>
+        <html className={geistRoboto.className} suppressHydrationWarning>
             <body className="mx-[20px]">
                 <Provider>
                     {children}
